@@ -3,8 +3,6 @@
 The **Competitive Intelligence Platform** is a project-based platform that turns a user's analytical objective into a configurable, automated process for collecting, processing and analyzing external web information, then presents the resulting intelligence through dashboards and reports. It is being built as a university group project for the course *Web Analysis and Competitive Intelligence* by six members organized in three teams.
 
 
-It contains only information supported by the original documents. Topics with no supporting information (API specification, physical database schema, installation guide, user guide, test report, market research) have **not** been created. They should be added once the team has the knowledge. See [What is not documented yet](#what-is-not-documented-yet).
-
 ## Structure
 
 ```text
