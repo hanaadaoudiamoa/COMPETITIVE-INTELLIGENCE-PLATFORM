@@ -1,8 +1,7 @@
 # Technology Stack
 
 > **Purpose:** Record the recommended technologies and the reasons given for them.
-> **Status:** Pending Clarification. The architecture document presents this stack as *"a starting recommendation, not a mandatory technology specification"*. The team plan does not name these technologies and says the repository structure *"can change with the selected framework"* ([IC-19](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-inconsistencies-between-or-within-the-source-documents)).
-> **Sources:** [ARCH](../ARCHIVE-SOURCE-DOCUMENTS/competitive_intelligence_platform_architecture.md) §9, Conclusion · [TEAM](../ARCHIVE-SOURCE-DOCUMENTS/competitive_intelligence_team_work_distribution.md) §2, §6
+> **Status:** Pending Clarification. This stack is presented as *"a starting recommendation, not a mandatory technology specification"*, while the repository structure *"can change with the selected framework"* ([IC-19](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies)).
 > **Related:** [Technical Architecture](05-technical-architecture.md) · [Repository and Git Workflow](../02-PROJECT-PLANNING/06-repository-and-git-workflow.md) · [Decision Log](../06-MEETINGS-AND-DECISIONS/decision-log.md)
 
 ---
@@ -25,7 +24,7 @@
 | Charts | Recharts | Dashboard visualizations |
 | Deployment | Docker | Consistent development and deployment environments |
 
-The architecture conclusion summarizes the recommended initial architecture as *a React frontend, a modular Laravel backend, Python background workers, PostgreSQL, Redis and object storage*. OpenSearch (recommended for use "when needed") does not appear in that summary ([IC-12](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-inconsistencies-between-or-within-the-source-documents)).
+The architecture conclusion summarizes the recommended initial architecture as *a React frontend, a modular Laravel backend, Python background workers, PostgreSQL, Redis and object storage*. OpenSearch (recommended for use "when needed") does not appear in that summary ([IC-12](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies)).
 
 According to the architecture document, this provides a practical foundation that can evolve as the number of users, projects, sources and analytical workloads increases.
 

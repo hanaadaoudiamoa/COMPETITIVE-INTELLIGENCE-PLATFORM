@@ -2,7 +2,6 @@
 
 > **Purpose:** Describe the analytical modules the platform may offer, how analyses are selected, and what the prototype's analytics work must cover.
 > **Status:** Partially Defined. The candidate modules and principles are listed; indicators, algorithms and the analytical methodology are not yet defined (they are M5 deliverables).
-> **Sources:** [ARCH](../ARCHIVE-SOURCE-DOCUMENTS/competitive_intelligence_platform_architecture.md) §5.2, §6.3, §8.6, §13, §14.1, §14.3 · [TEAM](../ARCHIVE-SOURCE-DOCUMENTS/competitive_intelligence_team_work_distribution.md) §2 (Member 5), §6, §10
 > **Related:** [Data Contracts §4](../03-TECHNICAL-SPECIFICATIONS/01-data-contracts.md#4-analysis-result) · [Web Sources and Data Collection](02-web-sources-and-data-collection.md) · [Roles and Responsibilities](../02-PROJECT-PLANNING/02-roles-and-responsibilities.md)
 
 ---
@@ -11,7 +10,7 @@
 
 The analysis layer turns processed data into information relevant to the user's objectives.
 
-| Module | Purpose | In roadmap (ARCH §13) | In MVP (TEAM §10) |
+| Module | Purpose | In roadmap | In MVP |
 |---|---|---|---|
 | Competitor Analysis | Compare companies, products, positioning and activities | Phase 4 | **Required** (competitor comparison) |
 | Market Analysis | Organize information about a market or industry | Not listed | Not mentioned |
@@ -21,7 +20,7 @@ The analysis layer turns processed data into information relevant to the user's 
 | Forecasting | Estimate possible future patterns when sufficient data exists | Not listed | *Advanced forecasting* deferred |
 | Opportunity Detection | Identify signals that may deserve further investigation | Not listed | Not mentioned |
 
-The MVP requires **competitor comparison plus one additional analysis**; M5's deliverables allow *"one or two additional analytical modules appropriate to the dataset"*. Which one is not decided, and whether SWOT is mandatory is unclear ([IC-20](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-inconsistencies-between-or-within-the-source-documents)). The repository proposal contains `data-engine/analytics/competitors`, `trends` and `pricing` folders.
+The MVP requires **competitor comparison plus one additional analysis**; M5's deliverables allow *"one or two additional analytical modules appropriate to the dataset"*. Which one is not decided, and whether SWOT is mandatory is unclear ([IC-20](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies)). The repository proposal contains `data-engine/analytics/competitors`, `trends` and `pricing` folders.
 
 ## 2. Objectives and Analyses
 
@@ -29,7 +28,7 @@ The project-creation wizard offers these intelligence objectives: competitor ana
 
 - The selected analytical modules should depend on the project's objectives and the data available.
 - Collection settings (what to retrieve) are distinct from analysis settings (what to do with it); a project may collect from 20 competitors but run only price monitoring and innovation analysis.
-- No analytical module corresponds to *innovation* ([IC-08](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-inconsistencies-between-or-within-the-source-documents)), and the mapping between objectives and analysis modules is not defined ([IC-09](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-inconsistencies-between-or-within-the-source-documents)).
+- No analytical module corresponds to *innovation* ([IC-08](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies)), and the mapping between objectives and analysis modules is not defined ([IC-09](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies)).
 
 ## 3. Analytical Principles
 

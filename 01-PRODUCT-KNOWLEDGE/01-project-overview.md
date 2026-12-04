@@ -2,7 +2,6 @@
 
 > **Purpose:** Describe what the Competitive Intelligence Platform is, why it exists and the core concepts every team member needs.
 > **Status:** Defined (product vision); the university context is defined, while dates and final scope are pending (see [Open Questions](../06-MEETINGS-AND-DECISIONS/open-questions.md)).
-> **Sources:** [ARCH](../ARCHIVE-SOURCE-DOCUMENTS/competitive_intelligence_platform_architecture.md) §1, §2, §15, Conclusion · [TEAM](../ARCHIVE-SOURCE-DOCUMENTS/competitive_intelligence_team_work_distribution.md) header, §10
 > **Related:** [Product Scope and Requirements](02-product-requirements.md) · [Technical Architecture](05-technical-architecture.md) · [Team Organization](../02-PROJECT-PLANNING/01-team-organization.md)
 
 ---
@@ -18,7 +17,7 @@
 | Architecture document status | Version 1.0, 3 December 2026, *Initial architecture proposal* |
 | Work plan status | *Suggested work plan*; dates and scope are to be adapted to the course deadline |
 
-The source material describes the project at two levels:
+The project is described at two levels:
 
 1. **The full product vision**: a platform that could serve individuals and organizations (this document and most of `01-PRODUCT-KNOWLEDGE`).
 2. **The university prototype**: what the six-member team should actually build. The team plan states that *"the original platform vision is broad"* and that the team should build *"a coherent working prototype rather than attempt every feature"*. See [Product Scope and Requirements](02-product-requirements.md).
@@ -105,7 +104,7 @@ This structure separates user management, project configuration, automated proce
 
 ### 3.5. Example projects
 
-These are examples from the architecture document. None of them has been selected as the demonstration use case.
+These are illustrative example projects. None of them has been selected as the demonstration use case.
 
 | Project | Objective |
 |---|---|
@@ -117,7 +116,7 @@ These are examples from the architecture document. None of them has been selecte
 
 Terms used consistently across this knowledge base:
 
-| Term | Meaning | Also seen in sources as |
+| Term | Meaning | Also seen as |
 |---|---|---|
 | Execution | One pipeline run of a project | Run, Execution / Run |
 | Configuration | Versioned project settings | Project Config, configuration version |
@@ -125,6 +124,4 @@ Terms used consistently across this knowledge base:
 | Raw record | Output of acquisition | Extracted record, Data Record |
 | Processed record | Output of the processing stage | Structured record |
 | Analysis result | Output of an analytical module | Findings and indicators |
-| ARCH | `competitive_intelligence_platform_architecture.md` | — |
-| TEAM | `competitive_intelligence_team_work_distribution.md` | — |
 | M1–M6 | Team Members 1 to 6 | Member 1 … Member 6 |

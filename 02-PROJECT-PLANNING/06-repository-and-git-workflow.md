@@ -2,7 +2,6 @@
 
 > **Purpose:** Describe the proposed code repository layout and the Git collaboration rules.
 > **Status:** Partially Defined. The layout is *"one possible structure"* that *"can change with the selected framework"*; the Git rules are defined.
-> **Sources:** [TEAM](../ARCHIVE-SOURCE-DOCUMENTS/competitive_intelligence_team_work_distribution.md) §6
 > **Related:** [Technology Stack](../01-PRODUCT-KNOWLEDGE/07-technology-stack.md) · [Task Management and Collaboration](05-task-management-and-collaboration.md) · [Security, Reliability and Compliance](../01-PRODUCT-KNOWLEDGE/08-security-reliability-and-compliance.md)
 
 ---

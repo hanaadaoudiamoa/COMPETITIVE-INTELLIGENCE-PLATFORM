@@ -1,8 +1,7 @@
 # Data Contracts
 
 > **Purpose:** Collect the shared data structures exchanged between components: project configuration, extracted (raw) records, processed records and analysis results.
-> **Status:** Partially Defined. All examples are **illustrative**. The team plan requires the team to *"agree on required fields, optional fields, data types and validation rules"* before parallel implementation (Week 1).
-> **Sources:** [ARCH](../ARCHIVE-SOURCE-DOCUMENTS/competitive_intelligence_platform_architecture.md) §10.4 · [TEAM](../ARCHIVE-SOURCE-DOCUMENTS/competitive_intelligence_team_work_distribution.md) §4, §5
+> **Status:** Partially Defined. All examples are **illustrative**. The team must *"agree on required fields, optional fields, data types and validation rules"* before parallel implementation (Week 1).
 > **Related:** [Data Architecture](../01-PRODUCT-KNOWLEDGE/06-data-architecture.md) · [Pipeline and Execution Specification](02-pipeline-and-execution-specification.md) · [Roles and Responsibilities](../02-PROJECT-PLANNING/02-roles-and-responsibilities.md)
 
 ---
@@ -19,7 +18,7 @@ flowchart LR
     RES --> REP["Report / dashboard<br/>(M6 with M2)"]
 ```
 
-*Producer assignments follow the team plan's ownership (TEAM §2, §4).*
+*Producer assignments follow [Roles and Responsibilities](../02-PROJECT-PLANNING/02-roles-and-responsibilities.md).*
 
 ## 1. Project Configuration
 
@@ -60,7 +59,7 @@ A configuration can be represented as structured data, with a version number and
 }
 ```
 
-Open points: the version is held both here and in `PROJECT_CONFIG.version` ([IC-05](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-inconsistencies-between-or-within-the-source-documents)); collection and analysis settings share one structure although they should be modeled separately, and the relationship between `objectives` and `analysis_modules` is not defined ([IC-09](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-inconsistencies-between-or-within-the-source-documents)); the content of *execution settings* is not specified.
+Open points: the version is held both here and in `PROJECT_CONFIG.version` ([IC-05](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies)); collection and analysis settings share one structure although they should be modeled separately, and the relationship between `objectives` and `analysis_modules` is not defined ([IC-09](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies)); the content of *execution settings* is not specified.
 
 ## 2. Extracted Record
 
@@ -138,7 +137,7 @@ This table compares the contracts with the [conceptual ERD](../01-PRODUCT-KNOWLE
 | Processed record | *None* | No processed-record entity in the ERD; no field linking it to its raw record |
 | Analysis result | `ANALYSIS_RESULT` | None of the contracts carries a configuration ID or version |
 
-See [IC-13 and IC-14](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-inconsistencies-between-or-within-the-source-documents).
+See [IC-13 and IC-14](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies).
 
 ## 7. Not Yet Defined
 
@@ -148,3 +147,16 @@ See [IC-13 and IC-14](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-inconsist
 - API endpoints and payloads between frontend and backend.
 - Queue message format between the backend and the Python workers.
 - Component contracts between M2 and M6.
+
+## 8. Contract and Dependency Change Management
+
+A shared contract change can affect multiple tasks. Do not silently change a shared interface while another member is implementing against it. Before changing a contract:
+
+1. Identify the contract owner or responsible producer.
+2. Identify known consumers.
+3. Describe the proposed change and reason.
+4. Assess compatibility and downstream impact.
+5. Notify affected members.
+6. Update this canonical contract document.
+7. Update dependent task specifications and fixtures.
+8. Re-run affected tests and integration checks.

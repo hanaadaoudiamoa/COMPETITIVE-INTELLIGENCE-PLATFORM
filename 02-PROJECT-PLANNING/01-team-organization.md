@@ -2,7 +2,6 @@
 
 > **Purpose:** Show how the six members are organized into teams and the role each member holds.
 > **Status:** Defined as a *suggested work plan*. Member names are not recorded.
-> **Sources:** [TEAM](../ARCHIVE-SOURCE-DOCUMENTS/competitive_intelligence_team_work_distribution.md) header, §1, §12
 > **Related:** [Roles and Responsibilities](02-roles-and-responsibilities.md) · [Integration Strategy](04-integration-strategy.md) · [Task Management and Collaboration](05-task-management-and-collaboration.md)
 
 ---
@@ -49,7 +48,7 @@ This organization gives every member a clear technical responsibility while pres
 
 ## 3. Role Title Variants
 
-The team plan names each role slightly differently in different sections. The titles are listed here so they can be unified by the team ([IC-23](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-inconsistencies-between-or-within-the-source-documents)).
+The role titles vary slightly across sections. The titles are listed here so they can be unified by the team ([IC-23](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies)).
 
 | Member | §1 diagram | §2 heading | §3 matrix | §12 summary |
 |---|---|---|---|---|
@@ -60,4 +59,4 @@ The team plan names each role slightly differently in different sections. The ti
 | M5 | Competitive Intelligence & Analytics | Competitive Intelligence and Analytics | Analytics | Intelligence Analyst / Data Analyst |
 | M6 | Reporting, Visualization & Integration | Reporting, Visualization, Integration and Quality | Reporting | Reporting & Integration Engineer |
 
-> **Note:** in M1's title, *Project Management* refers to the module that manages **project entities** (create, read, update, delete projects), not to coordinating the team. No member is designated as overall team coordinator; scope and decisions are shared responsibilities ([IC-24](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-inconsistencies-between-or-within-the-source-documents)).
+> **Note:** in M1's title, *Project Management* refers to the module that manages **project entities** (create, read, update, delete projects), not to coordinating the team. No member is designated as overall team coordinator; scope and decisions are shared responsibilities ([IC-24](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies)).

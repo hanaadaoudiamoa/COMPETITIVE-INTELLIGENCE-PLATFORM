@@ -2,7 +2,6 @@
 
 > **Purpose:** Describe which kinds of sources the platform supports, how sources are registered or discovered, and the guidance for choosing the prototype's sources.
 > **Status:** Partially Defined. Source types and selection guidance exist; **no actual sources, market or competitors have been chosen**.
-> **Sources:** [ARCH](../ARCHIVE-SOURCE-DOCUMENTS/competitive_intelligence_platform_architecture.md) §4, §5.2, §6.1, §10, §14.4 · [TEAM](../ARCHIVE-SOURCE-DOCUMENTS/competitive_intelligence_team_work_distribution.md) §2 (Member 3), §10
 > **Related:** [Security, Reliability and Compliance §2](../01-PRODUCT-KNOWLEDGE/08-security-reliability-and-compliance.md#2-lawful-and-safe-source-collection) · [Pipeline and Execution Specification §4](../03-TECHNICAL-SPECIFICATIONS/02-pipeline-and-execution-specification.md#4-acquisition-stage) · [Analytical Methods](01-analytical-methods.md)
 
 ---

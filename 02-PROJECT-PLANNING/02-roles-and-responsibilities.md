@@ -2,7 +2,6 @@
 
 > **Purpose:** Detail each member's mission, responsibilities and deliverables, and show who leads and who contributes in each work area.
 > **Status:** Defined (suggested plan). Some platform components have no assigned owner (see Section 4).
-> **Sources:** [TEAM](../ARCHIVE-SOURCE-DOCUMENTS/competitive_intelligence_team_work_distribution.md) §2, §3, §9.1
 > **Related:** [Team Organization](01-team-organization.md) · [Integration Strategy](04-integration-strategy.md) · [Data Contracts](../03-TECHNICAL-SPECIFICATIONS/01-data-contracts.md)
 
 ---
@@ -13,19 +12,19 @@
 
 #### Member 1 — Backend and Project Management
 
-**Mission:** build the backend services that manage users, workspaces, projects and executions.
+**Mission:** build the backend foundations, application services, project lifecycle, orchestration, and backend integration.
 
 | Responsibilities | Deliverables |
 |---|---|
-| Define the backend application structure | Backend application |
-| Implement REST API endpoints | Database migrations and core schema |
+| Define the backend application structure and module boundaries | Backend application |
+| Implement REST API endpoints and backend interfaces | Database migrations and core schema |
 | Implement authentication and authorization at the scope required by the project | Project management module |
-| Implement project creation, reading, updating and deletion | Configuration management module |
-| Implement project configuration management | Source metadata endpoints |
-| Manage source metadata and project settings | Execution management endpoints |
-| Create execution records and expose execution statuses | API documentation and example requests |
-| Connect the backend to the database | |
-| Coordinate API contracts with the Python modules | |
+| Implement workspace and project management | Configuration management module |
+| Implement project configuration and configuration-version management | Source metadata endpoints |
+| Manage source metadata and project settings | Execution and task lifecycle management |
+| Manage execution and task lifecycles, including orchestration interfaces | API contracts and example requests |
+| Define database entities and relationships | |
+| Integrate the application backend with data-processing components | |
 
 #### Member 2 — Frontend and User Experience
 
@@ -40,6 +39,7 @@
 | Build the source management interface | Source management interface |
 | Build execution monitoring pages | Execution monitoring interface |
 | Integrate the frontend with the backend APIs | API-connected pages and reusable UI components |
+| Implement loading, validation, empty and error states | |
 | Coordinate reusable charts and result components with Member 6 | |
 
 ### Team B — Data Engineering
@@ -129,7 +129,7 @@ Collection must respect applicable law, website terms, access restrictions and r
 
 ## 3. Boundary Between Member 2 and Member 6
 
-Member 2 owns the general frontend shell, navigation, forms and project pages. Member 6 owns the analytical result presentation and reporting components. They should agree on component contracts and **avoid building two separate dashboards**.
+Member 2 owns the general frontend shell, navigation, project forms, and application-level UI integration. Member 6 owns analytical presentation requirements, report generation, and analytical visualizations. Shared components and API needs must be agreed between them, and they should **avoid building two separate dashboards**.
 
 ## 4. Shared Responsibilities
 
@@ -149,11 +149,11 @@ The architecture describes these components, but the team plan assigns no owner.
 
 | Component (from the architecture) | Reference |
 |---|---|
-| Workflow orchestrator, queue, task dispatch, retries, idempotency | [IC-16](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-inconsistencies-between-or-within-the-source-documents) |
-| Raw-data / object storage and search index | [IC-17](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-inconsistencies-between-or-within-the-source-documents) |
-| Alerts and notifications | [IC-18](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-inconsistencies-between-or-within-the-source-documents) |
-| Data explorer and raw/processed data views | [IC-22](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-inconsistencies-between-or-within-the-source-documents) |
-| Workspace and membership management (in M1's mission, not in M1's responsibilities) | [IC-15](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-inconsistencies-between-or-within-the-source-documents) |
+| Workflow orchestrator, queue, task dispatch, retries, idempotency | [IC-16](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies) |
+| Raw-data / object storage and search index | [IC-17](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies) |
+| Alerts and notifications | [IC-18](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies) |
+| Data explorer and raw/processed data views | [IC-22](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies) |
+| Workspace and membership management (in M1's mission, not in M1's responsibilities) | [IC-15](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies) |
 | Audit logs, backups, monitoring | [Security §4](../01-PRODUCT-KNOWLEDGE/08-security-reliability-and-compliance.md#4-responsibility-in-the-team) |
 
-Schema ownership also overlaps: M1 delivers *database migrations and core schema*, M3 delivers *extraction schemas*, and M4 *defines the common data model for extracted records* and the *processed data schema* ([IC-28](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-inconsistencies-between-or-within-the-source-documents)).
+Schema ownership also overlaps: M1 delivers *database migrations and core schema*, M3 delivers *extraction schemas*, and M4 *defines the common data model for extracted records* and the *processed data schema* ([IC-28](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies)).

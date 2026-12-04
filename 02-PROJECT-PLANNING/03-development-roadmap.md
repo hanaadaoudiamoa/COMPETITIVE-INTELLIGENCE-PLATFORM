@@ -1,21 +1,20 @@
 # Development Roadmap
 
 > **Purpose:** Present the product roadmap, the recommended next steps and the six-week team plan side by side.
-> **Status:** Pending Clarification. The sources contain three planning views, and the relationship between them is not defined ([IC-03](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-inconsistencies-between-or-within-the-source-documents)). The six-week schedule is an *example* to adapt to the actual course deadline and member availability.
-> **Sources:** [ARCH](../ARCHIVE-SOURCE-DOCUMENTS/competitive_intelligence_platform_architecture.md) §13, §16 · [TEAM](../ARCHIVE-SOURCE-DOCUMENTS/competitive_intelligence_team_work_distribution.md) §7
+> **Status:** Pending Clarification. Three planning views exist, and the relationship between them is not defined ([IC-03](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies)). The six-week schedule is an *example* to adapt to the actual course deadline and member availability.
 > **Related:** [Product Scope and Requirements](../01-PRODUCT-KNOWLEDGE/02-product-requirements.md) · [Integration Strategy](04-integration-strategy.md)
 
 ---
 
 ## 1. Three Planning Views
 
-| View | Source | Strategy |
-|---|---|---|
-| Product roadmap (6 phases) | ARCH §13 | Layer by layer: core platform first, then acquisition, processing, intelligence, reporting, advanced features |
-| Recommended next steps | ARCH §16 | Specify first, then build a **vertical** end-to-end prototype, then expand incrementally |
-| Six-week team plan | TEAM §7 | Contracts first, parallel development, then incremental integration toward an end-to-end prototype |
+| View | Strategy |
+|---|---|
+| Product roadmap (6 phases) | Layer by layer: core platform first, then acquisition, processing, intelligence, reporting, advanced features |
+| Recommended next steps | Specify first, then build a **vertical** end-to-end prototype, then expand incrementally |
+| Six-week team plan | Contracts first, parallel development, then incremental integration toward an end-to-end prototype |
 
-## 2. Product Roadmap (ARCH §13)
+## 2. Product Roadmap (6 Phases)
 
 Development should proceed in coherent phases, each producing a testable result.
 
@@ -28,7 +27,7 @@ Development should proceed in coherent phases, each producing a testable result.
 | 5 — Reporting and Visualization | Make results understandable and useful | Project dashboards · Charts and comparisons · Reports · Data exports · Key findings · Recommendations with supporting evidence · Alerts and notifications | Users can explore and share the results of their projects according to permissions |
 | 6 — Advanced Platform | Improve automation, scale and collaboration | Scheduled executions · Incremental collection · Advanced configuration versioning · More connectors and analytical modules · Organization collaboration · Advanced monitoring · Performance and scalability improvements | *(not stated)* |
 
-## 3. Recommended Next Steps (ARCH §16)
+## 3. Recommended Next Steps
 
 Before implementing the complete system, in order:
 
@@ -40,9 +39,9 @@ Before implementing the complete system, in order:
 6. **Build a vertical prototype:** create one project, collect from a small set of permitted sources, process the data and produce one useful report.
 7. **Expand incrementally:** add more connectors, analysis modules, scheduling and collaboration after the end-to-end workflow is validated.
 
-The prototype content is in [Product Scope §2.3](../01-PRODUCT-KNOWLEDGE/02-product-requirements.md#23-recommended-first-end-to-end-prototype-arch-16).
+The prototype content is in [Product Scope §2.3](../01-PRODUCT-KNOWLEDGE/02-product-requirements.md#23-recommended-first-end-to-end-prototype).
 
-## 4. Six-Week Team Plan (TEAM §7)
+## 4. Six-Week Team Plan
 
 | Period | Main objective | Expected milestone |
 |---|---|---|
@@ -83,7 +82,7 @@ Do not wait until the final week to integrate. Each team should provide a small 
 
 ## 5. Points to Clarify
 
-- Which view governs the university project, and how ARCH phases map to TEAM weeks ([IC-03](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-inconsistencies-between-or-within-the-source-documents)).
-- Market Analysis, Forecasting and Opportunity Detection appear in no phase ([IC-02](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-inconsistencies-between-or-within-the-source-documents)).
-- *Advanced configuration versioning* is in Phase 6, while every execution must reference a configuration version from the start ([IC-07](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-inconsistencies-between-or-within-the-source-documents)).
+- Which view governs the university project, and how the 6 product phases map to the 6-week plan ([IC-03](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies)).
+- Market Analysis, Forecasting and Opportunity Detection appear in no phase ([IC-02](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies)).
+- *Advanced configuration versioning* is in Phase 6, while every execution must reference a configuration version from the start ([IC-07](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies)).
 - The actual course deadline and dates.

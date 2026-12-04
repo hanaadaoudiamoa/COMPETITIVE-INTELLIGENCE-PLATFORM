@@ -2,7 +2,6 @@
 
 > **Purpose:** Describe the logical layers of the system, the backend modules, how the layers interact, and the architectural principles and design options.
 > **Status:** Partially Defined. The layering and principles are defined; the architecture is an *initial proposal*, and several interface and ownership points are pending.
-> **Sources:** [ARCH](../ARCHIVE-SOURCE-DOCUMENTS/competitive_intelligence_platform_architecture.md) §8, §9.2, §14, §15
 > **Related:** [Technology Stack](07-technology-stack.md) · [Data Architecture](06-data-architecture.md) · [Pipeline and Execution Specification](../03-TECHNICAL-SPECIFICATIONS/02-pipeline-and-execution-specification.md) · [Decision Log](../06-MEETINGS-AND-DECISIONS/decision-log.md)
 
 ---
@@ -109,7 +108,7 @@ Contains the crawling, scraping and API connector implementations. A connector s
 | NLP enrichment | Forecasting |
 | | Opportunity detection |
 
-> **Note:** the roadmap places *NLP enrichment* under the Intelligence Engine phase ([IC-01](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-inconsistencies-between-or-within-the-source-documents)).
+> **Note:** the roadmap places *NLP enrichment* under the Intelligence Engine phase ([IC-01](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies)).
 
 ## 7. Storage
 
@@ -180,7 +179,7 @@ flowchart TB
 
 The **collection configuration** defines what information the system should retrieve. The **analysis configuration** defines what the system should do with the collected information. For example, a project may collect information from 20 competitors but only run price monitoring and innovation analysis. These are related but distinct concerns and should be modeled separately.
 
-> **Note:** the illustrative configuration JSON holds both in one structure ([IC-09](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-inconsistencies-between-or-within-the-source-documents)).
+> **Note:** the illustrative configuration JSON holds both in one structure ([IC-09](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies)).
 
 ### 10.2. Configurable pipeline versus visual workflow builder
 

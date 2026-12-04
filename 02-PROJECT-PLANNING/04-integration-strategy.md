@@ -2,7 +2,6 @@
 
 > **Purpose:** Explain how the members' components connect, the incremental integration checkpoints, and the minimum end-to-end demonstration.
 > **Status:** Defined (checkpoints and demo sequence). Test frameworks, test data and environments are not defined.
-> **Sources:** [TEAM](../ARCHIVE-SOURCE-DOCUMENTS/competitive_intelligence_team_work_distribution.md) §4, §8, §11
 > **Related:** [Roles and Responsibilities](02-roles-and-responsibilities.md) · [Data Contracts](../03-TECHNICAL-SPECIFICATIONS/01-data-contracts.md) · [Pipeline and Execution Specification](../03-TECHNICAL-SPECIFICATIONS/02-pipeline-and-execution-specification.md) · [Development Roadmap](03-development-roadmap.md)
 
 ---
@@ -39,7 +38,26 @@ flowchart TB
 
 The platform uses agreed interfaces between components. For example, Member 3 should not invent a private output format that Member 4 cannot consume ([Data Contracts](../03-TECHNICAL-SPECIFICATIONS/01-data-contracts.md)).
 
-> **Note:** these diagrams go directly from M1 to M3. The architecture places a workflow orchestrator and task queue between the backend API and acquisition, and no member owns them ([IC-16](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-inconsistencies-between-or-within-the-source-documents)).
+> **Note:** these diagrams show the logical flow. Final placement and ownership of the workflow orchestrator and task queue between the backend API and acquisition are tracked in [IC-16 / DQ-01](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies).
+
+### Parallel development and producer–consumer agreements
+
+Avoid making members wait unnecessarily for full upstream implementation. Parallel work is possible when teams agree on **interface contracts**, **representative sample data**, **mock implementations or fixtures** (explicitly labelled as mocks and conforming to the agreed contract), **expected error cases**, and **acceptance tests**:
+
+- **M4** can implement processing against approved sample raw records while **M3** completes an acquisition adapter.
+- **M6** can build report components against representative analytics output while **M5** implements analytical methods.
+- **M2** can build frontend screens against agreed API contracts and mock responses while **M1** implements backend services.
+
+For every cross-member handoff, document a **producer–consumer agreement** covering:
+1. Producer task and owner.
+2. Consumer task and owner.
+3. Deliverable being transferred.
+4. Contract or schema reference.
+5. Example input/output fixtures, where useful.
+6. Validation responsibility.
+7. Error and incomplete-data behavior.
+8. Version or change-notification process, if established.
+9. Acceptance condition for the handoff.
 
 ## 2. Integration Checkpoints
 
@@ -53,7 +71,7 @@ Use an incremental integration approach.
 | 4 | Analysis | Analytics module receives processed records · It returns structured findings and indicators · Results retain links to supporting records | M4, M5 |
 | 5 | Reporting | Dashboard requests analysis results · Charts display real project data · A report can be generated and traced to its execution | M5, M6, M2 |
 
-\* *Member column derived from component ownership in TEAM §2–§4; the checkpoints themselves do not name members. M6 coordinates end-to-end integration tests throughout.*
+\* *Member column derived from component ownership in [Roles and Responsibilities](02-roles-and-responsibilities.md); the checkpoints themselves do not name members. M6 coordinates end-to-end integration tests throughout.*
 
 ## 3. Minimum Integration Demonstration
 
@@ -73,14 +91,16 @@ flowchart TD
 
 ## 4. Definition of Done
 
-A component is not complete merely because code has been written. A task is complete when:
+Writing code alone does not make a task Done. A task or component is complete when:
 
-- Its agreed functionality works.
-- Its inputs and outputs match the shared contract.
-- Basic error cases are handled.
-- It has been tested with sample data.
-- Setup instructions are documented.
-- It has been reviewed and integrated into the shared repository.
+- The agreed deliverable exists and its functionality works.
+- Implementation follows approved scope and its inputs/outputs match the shared contract.
+- Acceptance criteria are met and invalid inputs / expected failure cases are handled.
+- Relevant tests pass with sample data.
+- Documentation (including setup instructions where relevant) is updated.
+- Integration obligations are fulfilled or explicitly handed off, and work has been reviewed into the shared repository.
+
+For task-level **Definition of Ready** and **Definition of Done** rules, see [Task Engineering Methodology](07-task-engineering-methodology.md#4-definition-of-ready-and-definition-of-done).
 
 The full project is ready for demonstration when the team can run the end-to-end workflow from project creation to an evidence-backed report using the agreed sample sources.
 
@@ -95,4 +115,4 @@ The full project is ready for demonstration when the team can run the end-to-end
 | M5 | Analysis tests |
 | M6 | Coordinates end-to-end testing; integration test scenarios |
 
-**Not yet defined:** test frameworks, test data, coverage expectations, and where stored extracted records live at checkpoint 2 and who stores them ([IC-17](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-inconsistencies-between-or-within-the-source-documents)).
+**Not yet defined:** test frameworks, test data, coverage expectations, and where stored extracted records live at checkpoint 2 and who stores them ([IC-17](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies)).

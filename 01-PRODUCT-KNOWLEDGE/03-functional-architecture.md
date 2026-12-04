@@ -2,7 +2,6 @@
 
 > **Purpose:** Describe who uses the platform, what functional areas a project exposes, and how the user interface is structured.
 > **Status:** Partially Defined. The role model and UI structure are *initial proposals*; the permission matrix is not defined.
-> **Sources:** [ARCH](../ARCHIVE-SOURCE-DOCUMENTS/competitive_intelligence_platform_architecture.md) §3, §4, §6.4, §8.2, §11
 > **Related:** [User Journeys and Workflows](04-user-journeys-and-workflows.md) · [Technical Architecture](05-technical-architecture.md) · [Roles and Responsibilities](../02-PROJECT-PLANNING/02-roles-and-responsibilities.md) (team roles, not user roles)
 
 ---
@@ -19,7 +18,7 @@ The initial role model contains three principal roles.
 | Workspace Owner / Admin | Manages a workspace, its members and its projects |
 | Project Member / Analyst | Configures, executes and consults projects according to assigned permissions |
 
-> **Note:** the relationship diagram below labels the third role *Workspace Member*. See [IC-10](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-inconsistencies-between-or-within-the-source-documents).
+> **Note:** the relationship diagram below labels the third role *Workspace Member*. See [IC-10](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies).
 
 ### 1.2. User and workspace relationship
 
@@ -97,7 +96,7 @@ flowchart TB
     REPORTS --> OUTPUT["Dashboards, Reports, Exports"]
 ```
 
-> **Note:** the table, this diagram and the navigation tree in Section 4 list slightly different areas (*Overview* and *Processing*). See [IC-25](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-inconsistencies-between-or-within-the-source-documents).
+> **Note:** the table, this diagram and the navigation tree in Section 4 list slightly different areas (*Overview* and *Processing*). See [IC-25](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies).
 
 ## 3. Reporting and Presentation Outputs
 
@@ -182,4 +181,4 @@ The project interface should make the relationship between configuration, execut
 
 The general frontend shell, navigation, forms and project pages are owned by **M2**. Analytical result presentation and reporting components are owned by **M6**. They share one integrated project dashboard. See [Roles and Responsibilities](../02-PROJECT-PLANNING/02-roles-and-responsibilities.md#3-boundary-between-member-2-and-member-6).
 
-**Not yet assigned:** the Data Explorer and the Raw/Processed Data views ([IC-22](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-inconsistencies-between-or-within-the-source-documents)).
+**Not yet assigned:** the Data Explorer and the Raw/Processed Data views ([IC-22](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies)).

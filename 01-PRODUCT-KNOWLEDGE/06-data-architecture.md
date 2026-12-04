@@ -2,7 +2,6 @@
 
 > **Purpose:** Describe the conceptual data model, data-design rules, storage architecture and data-governance principles.
 > **Status:** Partially Defined. This is an *initial conceptual model* that should be refined before implementation with detailed attributes, constraints, indexes, retention policies and authorization rules. No physical database schema exists yet.
-> **Sources:** [ARCH](../ARCHIVE-SOURCE-DOCUMENTS/competitive_intelligence_platform_architecture.md) §8.7, §10.1–10.3, §12.4, §15
 > **Related:** [Data Contracts](../03-TECHNICAL-SPECIFICATIONS/01-data-contracts.md) · [Technical Architecture](05-technical-architecture.md) · [Security, Reliability and Compliance](08-security-reliability-and-compliance.md)
 
 ---
@@ -124,10 +123,10 @@ erDiagram
 
 These are recorded for clarification and have **not** been changed in the diagram:
 
-- `EXECUTION.config_id` is a foreign key, but no `PROJECT_CONFIG → EXECUTION` relationship is drawn ([IC-04](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-inconsistencies-between-or-within-the-source-documents)).
-- There is no entity for processed records, which appear in the team's data contracts ([IC-13](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-inconsistencies-between-or-within-the-source-documents)).
-- `REPORT` references one analysis result, while the rules require reports to reference the execution, configuration version and source records ([IC-11](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-inconsistencies-between-or-within-the-source-documents)).
-- No project-level membership entity exists, although the role model mentions project-level permissions ([IC-10](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-inconsistencies-between-or-within-the-source-documents)).
+- `EXECUTION.config_id` is a foreign key, but no `PROJECT_CONFIG → EXECUTION` relationship is drawn ([IC-04](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies)).
+- There is no entity for processed records, which appear in the team's data contracts ([IC-13](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies)).
+- `REPORT` references one analysis result, while the rules require reports to reference the execution, configuration version and source records ([IC-11](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies)).
+- No project-level membership entity exists, although the role model mentions project-level permissions ([IC-10](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies)).
 - Allowed values for `status`, `type`, `source_type`, `task_type`, `record_type`, `analysis_type`, `format`, `alert_type` and `role` are not defined.
 
 ## 3. Data-Design Rules
@@ -162,7 +161,7 @@ A separate analytics database is not necessarily needed in the first version. It
 | Intelligence and Analytics | Relational database |
 | Reporting and Alerts | Relational database, object storage |
 
-> **Note:** the final architecture overview ([Technical Architecture §8](05-technical-architecture.md#8-final-architecture-overview)) groups storage differently, as *Relational Database, Raw Data Storage, Processed Data* and *Analysis Results* ([IC-26](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-inconsistencies-between-or-within-the-source-documents)).
+> **Note:** the final architecture overview ([Technical Architecture §8](05-technical-architecture.md#8-final-architecture-overview)) groups storage differently, as *Relational Database, Raw Data Storage, Processed Data* and *Analysis Results* ([IC-26](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies)).
 
 ## 5. Data Governance
 

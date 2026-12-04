@@ -1,8 +1,7 @@
 # Pipeline and Execution Specification
 
 > **Purpose:** Specify how an execution runs: what it records, its statuses, how tasks are orchestrated and retried, and what each pipeline stage does.
-> **Status:** Partially Defined. Statuses, orchestration steps and stage operations are defined; task types, dependencies, retry limits, timeouts and cancellation behavior are pending (ARCH §16 step 3: *"Specify the execution model"*).
-> **Sources:** [ARCH](../ARCHIVE-SOURCE-DOCUMENTS/competitive_intelligence_platform_architecture.md) §6, §7, §8.4–8.6 · [TEAM](../ARCHIVE-SOURCE-DOCUMENTS/competitive_intelligence_team_work_distribution.md) §2, §8
+> **Status:** Partially Defined. Statuses, orchestration steps and stage operations are defined; task types, dependencies, retry limits, timeouts and cancellation behavior are pending (*"Specify the execution model"*).
 > **Related:** [User Journeys and Workflows](../01-PRODUCT-KNOWLEDGE/04-user-journeys-and-workflows.md) · [Technical Architecture](../01-PRODUCT-KNOWLEDGE/05-technical-architecture.md) · [Data Contracts](01-data-contracts.md) · [Analytical Methods](../04-RESEARCH-AND-ANALYSIS/01-analytical-methods.md)
 
 ---
@@ -22,7 +21,7 @@ A **Project** is a persistent environment containing configuration and history. 
 - References to collected data.
 - Analysis results and generated reports.
 
-For the MVP, execution history is limited to **basic run status and timestamps** (TEAM §10).
+For the MVP, execution history is limited to **basic run status and timestamps**.
 
 ## 2. Execution Statuses
 
@@ -39,7 +38,7 @@ Additional outcomes: `Partially Completed`, `Failed`, `Cancelled`.
 
 The system should distinguish a **failed source task** from a **failed overall execution**. A temporary problem with one source should not necessarily prevent processing successful results from other sources.
 
-> **Pending:** the meaning of `Draft` for an execution ([IC-06](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-inconsistencies-between-or-within-the-source-documents)) and the exact rule for `Partially Completed`.
+> **Pending:** the meaning of `Draft` for an execution ([IC-06](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies)) and the exact rule for `Partially Completed`.
 
 ## 3. Orchestration
 
@@ -95,7 +94,7 @@ Retrieves information from configured external sources.
 | Source Adapters | Encapsulates source-specific access and extraction logic |
 
 - A connector should have a consistent interface so that the orchestration system can schedule and monitor it without depending on its internal implementation.
-- Acquisition validates and normalizes extraction output at the boundary, handles timeouts, missing pages and extraction errors, and records source URLs and collection timestamps (TEAM §2, M3).
+- Acquisition validates and normalizes extraction output at the boundary, handles timeouts, missing pages and extraction errors, and records source URLs and collection timestamps (M3).
 - Output: raw / extracted records ([contract](01-data-contracts.md#2-extracted-record)), stored as raw data.
 - Collection rules: [Security, Reliability and Compliance §2](../01-PRODUCT-KNOWLEDGE/08-security-reliability-and-compliance.md#2-lawful-and-safe-source-collection).
 
@@ -103,7 +102,7 @@ Retrieves information from configured external sources.
 
 Prepares collected information for analysis. Potential operations:
 
-| Operation | MVP (TEAM §10) |
+| Operation | MVP |
 |---|---|
 | Cleaning and normalization | Yes |
 | Deduplication | Yes |

@@ -2,7 +2,6 @@
 
 > **Purpose:** Describe how a user moves through the platform and how a project turns into intelligence, from the user's point of view.
 > **Status:** Defined at the functional level. Wizard fields and validation rules are an *initial functional proposal*.
-> **Sources:** [ARCH](../ARCHIVE-SOURCE-DOCUMENTS/competitive_intelligence_platform_architecture.md) §5, §6, §7.1
 > **Related:** [Functional Architecture](03-functional-architecture.md) · [Pipeline and Execution Specification](../03-TECHNICAL-SPECIFICATIONS/02-pipeline-and-execution-specification.md) (technical detail of each stage)
 
 ---
@@ -76,7 +75,7 @@ flowchart TD
     P --> Q["Execution completed"]
 ```
 
-*The diagram regroups the original ARCH §6 flow into subgraphs; steps and order are unchanged.*
+*The diagram groups the end-to-end intelligence flow into subgraphs.*
 
 | Stage | What happens | Details |
 |---|---|---|
