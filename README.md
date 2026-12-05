@@ -29,12 +29,12 @@ Folder numbers follow the project's reference documentation tree. Folders `05` (
 | Document | Content | Status |
 |---|---|---|
 | [Project Overview](01-PRODUCT-KNOWLEDGE/01-project-overview.md) | Context, vision, value proposition, core concepts, terminology | Defined |
-| [Product Scope and Requirements](01-PRODUCT-KNOWLEDGE/02-product-requirements.md) | Stated requirements, MVP scope, deferred features, demo use case | Partially Defined |
-| [Functional Architecture](01-PRODUCT-KNOWLEDGE/03-functional-architecture.md) | User roles and permissions, project areas, reporting outputs, UI structure | Partially Defined |
+| [Product Scope and Requirements](01-PRODUCT-KNOWLEDGE/02-product-requirements.md) | Stated requirements, MVP scope, deferred features, demo use case | Updated (MVP aligned) |
+| [Functional Architecture](01-PRODUCT-KNOWLEDGE/03-functional-architecture.md) | User roles and permissions, 6 project areas, reporting outputs, UI structure | Updated (6 tabs aligned) |
 | [User Journeys and Workflows](01-PRODUCT-KNOWLEDGE/04-user-journeys-and-workflows.md) | Main user journey, creation wizard, end-to-end workflow, multiple executions | Defined |
 | [Technical Architecture](01-PRODUCT-KNOWLEDGE/05-technical-architecture.md) | Layers, backend modules, orchestration, principles, design options | Partially Defined |
-| [Data Architecture](01-PRODUCT-KNOWLEDGE/06-data-architecture.md) | Entities, ERD, data-design rules, storage, data governance | Partially Defined |
-| [Technology Stack](01-PRODUCT-KNOWLEDGE/07-technology-stack.md) | Recommended technologies, Laravel/Python split | Pending Clarification |
+| [Data Architecture](01-PRODUCT-KNOWLEDGE/06-data-architecture.md) | Entities, ERD, data-design rules, storage, data governance | Updated (provenance aligned) |
+| [Technology Stack](01-PRODUCT-KNOWLEDGE/07-technology-stack.md) | Ratified stack: FastAPI, Celery, PostgreSQL, Redis, MinIO, React + TS | Defined |
 | [Security, Reliability and Compliance](01-PRODUCT-KNOWLEDGE/08-security-reliability-and-compliance.md) | Application security, lawful and safe collection, reliability | Defined (principles) |
 
 ### 02 — Project Planning
@@ -54,8 +54,8 @@ Folder numbers follow the project's reference documentation tree. Folders `05` (
 
 | Document | Content | Status |
 |---|---|---|
-| [Data Contracts](03-TECHNICAL-SPECIFICATIONS/01-data-contracts.md) | Configuration, extracted record, processed record, analysis result | Partially Defined (illustrative) |
-| [Pipeline and Execution Specification](03-TECHNICAL-SPECIFICATIONS/02-pipeline-and-execution-specification.md) | Execution record, statuses, orchestration, retries, stage operations | Partially Defined |
+| [Data Contracts](03-TECHNICAL-SPECIFICATIONS/01-data-contracts.md) | Configuration, extracted record, processed record, analysis result | Updated (aligned with ERD) |
+| [Pipeline and Execution Specification](03-TECHNICAL-SPECIFICATIONS/02-pipeline-and-execution-specification.md) | Execution record, statuses, Celery orchestration, retries, stage operations | Updated (orchestration aligned) |
 
 ### 04 — Research and Analysis
 

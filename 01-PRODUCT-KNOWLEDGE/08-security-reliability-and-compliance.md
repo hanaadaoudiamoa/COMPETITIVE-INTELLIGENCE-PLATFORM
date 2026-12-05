@@ -43,7 +43,7 @@ These rules combine the platform's safe-collection principles and Member 3's dat
 - Restrict protocols and destination addresses.
 - Apply domain-level policies and request limits.
 
-> **Note:** Member 3's collection scope does not explicitly mention robots directives, privacy and personal data, or audit logs ([IC-21](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies)). Where URL validation is enforced (at source registration, at fetch time, or both) is not specified ([DQ-03](../06-MEETINGS-AND-DECISIONS/open-questions.md#2-decisions-requiring-clarification)).
+> **Note (`2026-12-05`):** Member 3's collection responsibilities explicitly include robots directives, rate limits, avoiding unnecessary personal data, and audit/collection logging (`IC-21` resolved). URL validation and SSRF protection are enforced **both** at source registration (FastAPI) **and** immediately before fetch time (Python worker) via a shared validator (`DQ-03` resolved).
 
 ## 3. Reliability and Operations
 

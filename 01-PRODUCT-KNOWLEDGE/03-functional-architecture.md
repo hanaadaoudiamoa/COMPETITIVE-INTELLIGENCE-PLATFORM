@@ -61,42 +61,35 @@ flowchart TB
 
 ## 2. Functional Areas of a Project
 
-A project is the main functional unit of the platform. Its workspace exposes the following areas.
+A project is the main functional unit of the platform. Its workspace exposes **six standardized MVP areas/tabs** (`IC-25` resolved; *Alerts* is deferred from MVP per `IC-18` / `DQ-07`):
 
 | Project area | Purpose |
 |---|---|
 | Overview | Project status, recent activity and key indicators |
-| Configuration | Objectives, topics, keywords, filters and execution settings |
-| Sources | URLs, websites, APIs and source management |
-| Executions | Runs, task status, progress, errors and execution history |
-| Collected Data | Access to collected records and source information |
-| Processing | Processing status and data-quality information |
-| Analysis | Competitor, market, trend, price and other analyses |
-| Reports | Dashboards, reports, exports and recommendations |
-| Alerts | Notifications based on configured conditions |
+| Configuration & Sources | Objectives, `collection` and `analysis` settings, and registered URLs/APIs |
+| Executions | Runs, task status, progress, logs, errors and execution history |
+| Data Explorer | Read-only inspection of extracted/processed records and data-quality indicators |
+| Analysis | Competitor comparison and selected MVP analytical modules |
+| Reports | Dashboards, downloadable PDF/CSV exports, findings and provenance links |
 
 ### 2.1. Example project workspace
 
 ```mermaid
 flowchart TB
     PROJECT["Project Workspace"]
-    PROJECT --> CONFIG["Configuration"]
-    PROJECT --> SOURCES["Sources"]
-    PROJECT --> DATA["Collected Data"]
+    PROJECT --> OVERVIEW["Overview"]
+    PROJECT --> CONFIG["Configuration & Sources"]
     PROJECT --> EXEC["Executions"]
+    PROJECT --> DATA["Data Explorer"]
     PROJECT --> ANALYSIS["Analysis"]
     PROJECT --> REPORTS["Reports"]
-    PROJECT --> ALERTS["Alerts"]
 
-    CONFIG --> OBJ["Objectives, Topics, Keywords, Filters"]
-    SOURCES --> URL["URLs, Websites, APIs"]
-    DATA --> RAW["Raw and Processed Records"]
+    CONFIG --> CFG_DETAIL["Objectives, Collection, Analysis, URLs/APIs"]
     EXEC --> HISTORY["Runs, Tasks, Logs, Errors"]
+    DATA --> RECORDS["Raw & Processed Records, Quality"]
     ANALYSIS --> METHODS["Selected Analytical Methods"]
-    REPORTS --> OUTPUT["Dashboards, Reports, Exports"]
+    REPORTS --> OUTPUT["Dashboards, PDF/CSV Exports, Evidence"]
 ```
-
-> **Note:** the table, this diagram and the navigation tree in Section 4 list slightly different areas (*Overview* and *Processing*). See [IC-25](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies).
 
 ## 3. Reporting and Presentation Outputs
 
@@ -140,17 +133,11 @@ Application
 │
 ├── Project Workspace
 │   ├── Overview
-│   ├── Configuration
-│   │   ├── General Information
-│   │   ├── Objectives
-│   │   ├── Topics and Keywords
-│   │   ├── Filters
-│   │   └── Execution Settings
-│   │
-│   ├── Sources
-│   │   ├── Source List
-│   │   ├── Add Source
-│   │   └── Source Status
+│   ├── Configuration & Sources
+│   │   ├── General Information & Objectives
+│   │   ├── Collection Settings (Topics, Keywords, Filters)
+│   │   ├── Analysis Settings (Selected Modules)
+│   │   └── Source List, Add Source & Source Status
 │   │
 │   ├── Executions
 │   │   ├── Run History
@@ -158,27 +145,23 @@ Application
 │   │   ├── Task Progress
 │   │   └── Logs and Errors
 │   │
-│   ├── Data
-│   │   ├── Raw Data
-│   │   ├── Processed Data
-│   │   └── Data Explorer
+│   ├── Data Explorer
+│   │   ├── Raw & Processed Records
+│   │   └── Data-Quality Indicators
 │   │
 │   ├── Analysis
 │   │   ├── Competitors
-│   │   ├── Trends
-│   │   ├── Prices
-│   │   └── Other Selected Analyses
+│   │   └── Selected MVP Modules (Pricing / Trends / SWOT)
 │   │
-│   ├── Reports
-│   └── Alerts
+│   └── Reports
+│       ├── Interactive Summary
+│       └── PDF / CSV Exports
 │
-└── Account and Workspace Settings
+└── Account Settings (and Workspace Settings post-MVP)
 ```
 
 The project interface should make the relationship between configuration, execution and results clear. Users should be able to identify which execution produced a particular report.
 
 ### 4.3. UI ownership in the team
 
-The general frontend shell, navigation, forms and project pages are owned by **M2**. Analytical result presentation and reporting components are owned by **M6**. They share one integrated project dashboard. See [Roles and Responsibilities](../02-PROJECT-PLANNING/02-roles-and-responsibilities.md#3-boundary-between-member-2-and-member-6).
-
-**Not yet assigned:** the Data Explorer and the Raw/Processed Data views ([IC-22](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies)).
+The general frontend shell, navigation, forms, project pages, and **Data Explorer** table UI are owned by **M2** (backed by FastAPI endpoints and M4's processed-record / quality fields, resolving `IC-22`). Analytical result presentation and reporting components are owned by **M6**. M2 and M6 share one integrated project dashboard. See [Roles and Responsibilities](../02-PROJECT-PLANNING/02-roles-and-responsibilities.md#3-boundary-between-member-2-and-member-6).

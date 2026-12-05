@@ -143,17 +143,16 @@ Although each member has an owner role, these activities belong to the entire te
 - Preparing the final presentation.
 - Documenting decisions and limitations.
 
-## 5. Components Without an Assigned Owner
+## 5. Component Ownership Clarifications (`2026-12-05`)
 
-The architecture describes these components, but the team plan assigns no owner. They are listed for clarification, not assigned here.
+Resolved ownership for previously unassigned components:
 
-| Component (from the architecture) | Reference |
+| Component | Owner / Resolution |
 |---|---|
-| Workflow orchestrator, queue, task dispatch, retries, idempotency | [IC-16](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies) |
-| Raw-data / object storage and search index | [IC-17](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies) |
-| Alerts and notifications | [IC-18](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies) |
-| Data explorer and raw/processed data views | [IC-22](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies) |
-| Workspace and membership management (in M1's mission, not in M1's responsibilities) | [IC-15](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies) |
-| Audit logs, backups, monitoring | [Security §4](../01-PRODUCT-KNOWLEDGE/08-security-reliability-and-compliance.md#4-responsibility-in-the-team) |
-
-Schema ownership also overlaps: M1 delivers *database migrations and core schema*, M3 delivers *extraction schemas*, and M4 *defines the common data model for extracted records* and the *processed data schema* ([IC-28](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies)).
+| Workflow orchestrator, Celery queue, task dispatch, retries, idempotency (`IC-16`) | **M1** (FastAPI + Celery orchestration wrapper) |
+| Object storage (MinIO) & PostgreSQL `tsvector` search (`IC-17`) | **M1** provisions MinIO/Postgres infrastructure & repository helpers; **M3** writes raw snapshots, **M6** writes PDF/CSV reports |
+| Data Explorer & Raw/Processed data views (`IC-22`) | **M2** (UI table shell) + **M1** (API endpoints) + **M4** (processed record & quality fields) |
+| Shared `contracts/` schemas (`IC-28`) | Co-owned via PRs: **M1** (configs/executions/migrations), **M3** (`ExtractedRecord`), **M4** (`ProcessedRecord`), **M5** (`AnalysisResult`) |
+| Workspace & basic JWT auth in MVP (`IC-15`) | **M1** (1 auto-created workspace per user; multi-user RBAC UI deferred) |
+| Alerts and notifications (`IC-18`) | **Deferred from MVP** |
+| Production audit logs, backups, monitoring | **Deferred from MVP** (basic structured logging in Docker/FastAPI) |

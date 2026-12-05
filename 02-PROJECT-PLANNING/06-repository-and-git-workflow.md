@@ -1,7 +1,7 @@
 # Repository and Git Workflow
 
 > **Purpose:** Describe the proposed code repository layout and the Git collaboration rules.
-> **Status:** Partially Defined. The layout is *"one possible structure"* that *"can change with the selected framework"*; the Git rules are defined.
+> **Status:** Updated (`2026-12-05`). Layout aligned with the ratified stack (**FastAPI + Alembic + Celery + shared `contracts/` + Python `data-engine/` + React/TS**); Git rules are defined.
 > **Related:** [Technology Stack](../01-PRODUCT-KNOWLEDGE/07-technology-stack.md) · [Task Management and Collaboration](05-task-management-and-collaboration.md) · [Security, Reliability and Compliance](../01-PRODUCT-KNOWLEDGE/08-security-reliability-and-compliance.md)
 
 ---
@@ -25,31 +25,48 @@ competitive-intelligence-platform/
 │   │   ├── components/
 │   │   ├── pages/
 │   │   ├── features/
-│   │   ├── services/
+│   │   │   ├── projects/
+│   │   │   ├── executions/
+│   │   │   ├── data-explorer/
+│   │   │   ├── analysis/
+│   │   │   └── reports/
+│   │   ├── api/                 # Generated OpenAPI TypeScript client
 │   │   └── charts/
 │   └── README.md
 │
-├── backend/
+├── contracts/                   # Shared Pydantic v2 schemas & enums (imported by backend + data-engine)
+│   ├── config.py
+│   ├── records.py
+│   ├── analysis.py
+│   └── enums.py
+│
+├── backend/                     # FastAPI application + Alembic + Celery orchestration
 │   ├── app/
-│   ├── routes/
-│   ├── database/
+│   │   ├── api/
+│   │   ├── core/                # Config, JWT security, SSRF validator
+│   │   ├── models/              # SQLAlchemy ORM models
+│   │   ├── modules/             # auth, workspaces, projects, sources, executions, reports
+│   │   └── workers/             # Celery app & task orchestration wrappers
+│   ├── alembic/
 │   ├── tests/
 │   └── README.md
 │
-├── data-engine/
+├── data-engine/                 # Pure Python pipeline modules (testable offline without Celery)
 │   ├── acquisition/
-│   │   ├── crawler/
-│   │   ├── scraper/
-│   │   └── connectors/
+│   │   ├── connectors/          # httpx, Playwright, Trafilatura, feedparser adapters
+│   │   └── security.py
 │   ├── processing/
 │   │   ├── cleaning/
-│   │   ├── normalization/
-│   │   └── classification/
+│   │   ├── deduplication/
+│   │   └── enrichment/
 │   ├── analytics/
 │   │   ├── competitors/
 │   │   ├── trends/
-│   │   └── pricing/
-│   ├── contracts/
+│   │   ├── pricing/
+│   │   └── swot/
+│   ├── reporting/
+│   │   ├── templates/           # Jinja2 + WeasyPrint PDF & CSV/Excel exporters
+│   │   └── generator.py
 │   └── tests/
 │
 ├── reports/

@@ -22,10 +22,10 @@ Development should proceed in coherent phases, each producing a testable result.
 |---|---|---|---|
 | 1 — Core Platform | Establish the application's foundation | Authentication · User management · Workspace management · Membership and permissions · Project creation, update and deletion · Project configuration · Database foundation · Basic project dashboard | Users can create workspaces and manage independent projects, even before automated collection is implemented |
 | 2 — Data Acquisition | Collect data from supported external sources | Source management · URL validation and safety controls · Crawling · Scraping · API connector interface · Raw data storage · Collection task status and logs | A project can execute a collection run and retain its raw results |
-| 3 — Data Processing | Turn collected content into consistent, usable records | Cleaning · Normalization · Deduplication · Data integration · Classification · Entity extraction · Processed data storage | Collected data is transformed into structured records that can be queried and analyzed |
-| 4 — Intelligence Engine | Provide analytical capabilities | Competitor analysis · Trend detection · Price monitoring · SWOT analysis · NLP enrichment · Selected analytical algorithms | Users can run selected analyses on processed project data |
-| 5 — Reporting and Visualization | Make results understandable and useful | Project dashboards · Charts and comparisons · Reports · Data exports · Key findings · Recommendations with supporting evidence · Alerts and notifications | Users can explore and share the results of their projects according to permissions |
-| 6 — Advanced Platform | Improve automation, scale and collaboration | Scheduled executions · Incremental collection · Advanced configuration versioning · More connectors and analytical modules · Organization collaboration · Advanced monitoring · Performance and scalability improvements | *(not stated)* |
+| 3 — Data Processing | Turn collected content into consistent, usable records | Cleaning · Normalization · Deduplication · Data integration · Classification · Entity extraction · NLP enrichment · Processed data storage | Collected data is transformed into structured records that can be queried and analyzed |
+| 4 — Intelligence Engine | Provide analytical capabilities | Competitor analysis · Trend detection · Price monitoring · SWOT analysis · Selected analytical algorithms | Users can run selected analyses on processed project data |
+| 5 — Reporting and Visualization | Make results understandable and useful | Project dashboards · Charts and comparisons · Reports (`Jinja2` + `WeasyPrint`) · Data exports (CSV/Excel) · Key findings · Recommendations with supporting evidence | Users can explore and share the results of their projects |
+| 6 — Advanced Platform | Improve automation, scale and collaboration | Scheduled executions · Incremental collection · Advanced configuration versioning (diffs/rollback) · Deferred modules (Market analysis, Forecasting, Opportunity detection) · Alerts & notifications · Multi-workspace RBAC & organization collaboration · Performance and scalability improvements | *(deferred post-MVP)* |
 
 ## 3. Recommended Next Steps
 
@@ -35,7 +35,7 @@ Before implementing the complete system, in order:
 2. **Specify the project configuration:** define objectives, topics, keywords, filters, sources and execution settings.
 3. **Specify the execution model:** define task types, dependencies, statuses, retries and cancellation behavior.
 4. **Finalize the data model:** define entities, relationships, constraints and data-retention rules.
-5. **Define API contracts:** specify communication between React, Laravel and Python workers.
+5. **Define API & Pydantic contracts:** specify OpenAPI endpoints (`React ↔ FastAPI`) and shared `contracts/` schemas (`FastAPI ↔ Celery / data-engine`).
 6. **Build a vertical prototype:** create one project, collect from a small set of permitted sources, process the data and produce one useful report.
 7. **Expand incrementally:** add more connectors, analysis modules, scheduling and collaboration after the end-to-end workflow is validated.
 
@@ -82,7 +82,7 @@ Do not wait until the final week to integrate. Each team should provide a small 
 
 ## 5. Points to Clarify
 
-- Which view governs the university project, and how the 6 product phases map to the 6-week plan ([IC-03](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies)).
-- Market Analysis, Forecasting and Opportunity Detection appear in no phase ([IC-02](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies)).
-- *Advanced configuration versioning* is in Phase 6, while every execution must reference a configuration version from the start ([IC-07](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies)).
+- Which planning view governs the university project, and how the 6 product phases map to the 6-week plan ([IC-03](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies)).
 - The actual course deadline and dates.
+
+*(Resolved `2026-12-05`: `IC-01` NLP enrichment moved to Phase 3 Data Processing; `IC-02` Market Analysis/Forecasting/Opportunity Detection moved to Phase 6 deferred; `IC-07` immutable `PROJECT_CONFIG` versioning in MVP vs diff/rollback in Phase 6.)*

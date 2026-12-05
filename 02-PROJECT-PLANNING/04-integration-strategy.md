@@ -38,7 +38,7 @@ flowchart TB
 
 The platform uses agreed interfaces between components. For example, Member 3 should not invent a private output format that Member 4 cannot consume ([Data Contracts](../03-TECHNICAL-SPECIFICATIONS/01-data-contracts.md)).
 
-> **Note:** these diagrams show the logical flow. Final placement and ownership of the workflow orchestrator and task queue between the backend API and acquisition are tracked in [IC-16 / DQ-01](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies).
+> **Note (`2026-12-05`):** these diagrams show the logical flow. Execution dispatch uses **FastAPI + Celery + Redis** (`IC-16` / `DQ-01` resolved, owned by M1), calling pure Python modules in `data-engine/`. Extracted snapshots are stored in **MinIO** and metadata in **PostgreSQL** (`IC-17` / `DQ-02` resolved).
 
 ### Parallel development and producer–consumer agreements
 
@@ -115,4 +115,4 @@ The full project is ready for demonstration when the team can run the end-to-end
 | M5 | Analysis tests |
 | M6 | Coordinates end-to-end testing; integration test scenarios |
 
-**Not yet defined:** test frameworks, test data, coverage expectations, and where stored extracted records live at checkpoint 2 and who stores them ([IC-17](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies)).
+**Still to define:** concrete test datasets/fixtures and coverage expectations once the demonstration market (`DQ-09`) is chosen. (Test frameworks: `pytest` for Python `backend/` and `data-engine/`, Vitest/Playwright for `frontend/`.)

@@ -13,22 +13,18 @@ The analysis layer turns processed data into information relevant to the user's 
 | Module | Purpose | In roadmap | In MVP |
 |---|---|---|---|
 | Competitor Analysis | Compare companies, products, positioning and activities | Phase 4 | **Required** (competitor comparison) |
-| Market Analysis | Organize information about a market or industry | Not listed | Not mentioned |
 | Trend Detection | Identify changes and recurring patterns over time | Phase 4 | Candidate *"where the data supports it"* |
 | Price Monitoring | Track and compare available price information | Phase 4 | Candidate *"if prices are available"* |
-| SWOT Analysis | Organize strengths, weaknesses, opportunities and threats | Phase 4 | Listed in M5 responsibilities (*basic SWOT*) |
-| Forecasting | Estimate possible future patterns when sufficient data exists | Not listed | *Advanced forecasting* deferred |
-| Opportunity Detection | Identify signals that may deserve further investigation | Not listed | Not mentioned |
+| SWOT Analysis | Organize strengths, weaknesses, opportunities and threats | Phase 4 | Candidate (*basic SWOT* grounded in evidence) |
+| Market Analysis | Organize information about a market or industry | Phase 6 (deferred) | Deferred from MVP (`IC-02`) |
+| Forecasting | Estimate possible future patterns when sufficient data exists | Phase 6 (deferred) | Deferred from MVP (`IC-02`) |
+| Opportunity Detection | Identify signals that may deserve further investigation | Phase 6 (deferred) | Deferred from MVP (`IC-02`) |
 
-The MVP requires **competitor comparison plus one additional analysis**; M5's deliverables allow *"one or two additional analytical modules appropriate to the dataset"*. Which one is not decided, and whether SWOT is mandatory is unclear ([IC-20](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies)). The repository proposal contains `data-engine/analytics/competitors`, `trends` and `pricing` folders.
+The MVP requires **Competitor Comparison plus 1–2 additional modules** chosen from Trend Detection, Price Monitoring, or Basic SWOT once the demonstration dataset is finalized (`DQ-08`, `DQ-09`). The repository proposal contains `data-engine/analytics/competitors`, `trends`, `pricing`, and `swot` folders.
 
 ## 2. Objectives and Analyses
 
-The project-creation wizard offers these intelligence objectives: competitor analysis, price monitoring, market trends, product or technology innovation, and other supported objectives.
-
-- The selected analytical modules should depend on the project's objectives and the data available.
-- Collection settings (what to retrieve) are distinct from analysis settings (what to do with it); a project may collect from 20 competitors but run only price monitoring and innovation analysis.
-- No analytical module corresponds to *innovation* ([IC-08](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies)), and the mapping between objectives and analysis modules is not defined ([IC-09](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies)).
+The project-creation wizard captures **objectives** (user-facing goals) separately from **`analysis.modules`** (executable analyzers) (`IC-09` resolved). Note: *innovation* (`IC-08`) is treated as a user objective or keyword theme mapped to Trend Detection / Competitor Comparison rather than a separate MVP analyzer.
 
 ## 3. Analytical Principles
 

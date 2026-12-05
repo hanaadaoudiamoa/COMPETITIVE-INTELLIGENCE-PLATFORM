@@ -1,7 +1,7 @@
 # Product Scope and Requirements
 
 > **Purpose:** Gather every requirement and scope statement for the platform, and define what the university prototype (MVP) must demonstrate.
-> **Status:** Partially Defined. No formal requirements specification exists yet; finalizing product requirements (target users, project lifecycle, permissions and initial analytical use cases) is a pending step.
+> **Status:** Updated (`2026-12-05`). MVP scope, workspace/auth baseline (`IC-15`, `DQ-07`), alerts deferral (`IC-18`), and analytical module scope (`IC-20`, `IC-27`) are aligned. Demonstration market/sources (`DQ-09`) and final second analytical module (`DQ-08`) remain open.
 > **Related:** [Project Overview](01-project-overview.md) · [Functional Architecture](03-functional-architecture.md) · [Development Roadmap](../02-PROJECT-PLANNING/03-development-roadmap.md) · [Open Questions](../06-MEETINGS-AND-DECISIONS/open-questions.md)
 
 ---
@@ -56,32 +56,30 @@ The full security, reliability and compliance list is in [Security, Reliability 
 
 The project plan recommends building an **end-to-end vertical prototype** before expanding.
 
-### 2.1. Recommended MVP features
+### 2.1. Agreed MVP features (`2026-12-05`)
 
-| Feature | MVP recommendation |
+| Feature | MVP scope |
 |---|---|
-| User accounts | Basic authentication, or a simplified single-user demo if time is very limited |
-| Workspaces | One workspace initially |
-| Projects | Create, edit, list and open projects |
-| Configuration | Objectives, topics, keywords, filters and sources |
-| Sources | A small number of permitted public websites |
-| Crawling | Limited, controlled crawling |
-| Scraping | Extract a few clearly defined fields |
-| Processing | Cleaning, normalization and deduplication |
-| Analysis | Competitor comparison plus one additional analysis |
-| Reporting | Dashboard with a few meaningful charts and findings |
-| Execution history | Basic run status and timestamps |
+| User accounts | Basic JWT authentication (register / login / logout) |
+| Workspaces | One default workspace auto-created per user (`workspace_id` preserved in DB for future multi-workspace support; multi-user workspace admin & RBAC UI deferred) |
+| Projects | Create (including draft save), edit, list and open projects |
+| Configuration | Versioned `collection` and `analysis` settings |
+| Sources | A small number of permitted public websites/APIs with SSRF validation |
+| Crawling & Scraping | Controlled acquisition via `httpx`, `Playwright`, `Trafilatura`, and `feedparser` |
+| Processing | Cleaning, normalization, deduplication, and lightweight NLP enrichment |
+| Analysis | **Competitor comparison** (required) + **1–2 additional MVP modules** (Candidate: **Price Monitoring**, **Trend Detection**, or **Basic SWOT**, depending on chosen dataset) |
+| Reporting | Interactive React dashboard + downloadable PDF/CSV report with provenance |
+| Execution history | Run statuses, timestamps, per-source task statuses and error inspection |
 
-### 2.2. Features to defer unless required
+### 2.2. Features explicitly deferred from MVP
 
-- Full multi-tenant SaaS billing.
-- Complex organization administration.
-- Large-scale distributed crawling.
+- Multi-workspace administration, user invitations, and granular per-project RBAC matrices (`IC-10`, `IC-15`).
+- Alerts and notification scheduling (`IC-18`, `DQ-07`).
+- Market Analysis, Advanced Forecasting, and Opportunity Detection (`IC-02`).
+- Full multi-tenant SaaS billing and production-scale monitoring infrastructure.
+- Large-scale distributed crawling and OpenSearch indexing.
 - Visual drag-and-drop workflow builder.
-- Advanced forecasting.
 - Many third-party integrations.
-- Sophisticated alert scheduling.
-- Production-scale monitoring infrastructure.
 
 ### 2.3. Recommended first end-to-end prototype
 
@@ -96,18 +94,13 @@ The project plan recommends building an **end-to-end vertical prototype** before
 
 This validates the most important architectural path before the platform grows in complexity.
 
-### 2.4. Comparison of the prototype definitions
+### 2.4. Unified prototype target (`2026-12-05`)
 
-The prototype is defined in four places across the planning and specification views. They are broadly aligned but not identical. Differences are **recorded, not resolved**.
+Reconciles the earlier four prototype descriptions (`IC-15`, `IC-27`):
 
-| Aspect | First prototype | MVP scope | Minimum demo | Definition of Done |
-|---|---|---|---|---|
-| Workspace | User *creates* a workspace | One workspace initially | Not mentioned | Not mentioned |
-| Authentication | Not mentioned | Basic auth or single-user demo | Not mentioned | Not mentioned |
-| Analyses | One analytical module | Competitor comparison + one additional | Compare selected competitors | Evidence-backed report |
-| Report | Dashboard with results and history | Dashboard with charts and findings | Display charts and findings, generate project report | Report from agreed sample sources |
-
-See [IC-15 and IC-27 in Open Questions](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies).
+- **Workspace & Auth**: Basic JWT authentication with one auto-created workspace per user (`workspace_id` retained on all projects).
+- **Analyses**: Competitor comparison (required) plus 1–2 additional modules suited to the selected dataset (pending final pick in `DQ-08`).
+- **Outputs**: Interactive dashboard (charts, findings, execution history, Data Explorer) + downloadable evidence-backed report.
 
 ### 2.5. Project-level acceptance
 
@@ -128,15 +121,12 @@ The use case should make it possible to demonstrate:
 
 Select sources that can be accessed and used appropriately. Record the limitations of the dataset, and avoid presenting incomplete collection as a complete picture of the market.
 
-## 3. Not Yet Defined
+## 3. Still To Define
 
-- Target users.
-- Project lifecycle and the allowed values of project status.
-- The actual demonstration market, competitors and sources.
-- The additional analysis to build alongside competitor comparison.
-- Whether the prototype uses basic authentication or a single-user demo.
-- Whether alerts are in or out of the MVP.
-- Final wizard fields and validation rules (the wizard is currently an *initial functional proposal*).
-- Course deadline and acceptance or grading criteria.
+- Target users and demonstration market, competitors, and permitted sources (`DQ-09`).
+- Final selection of the additional MVP analytical module(s) alongside Competitor Comparison (`DQ-08`), and whether Arabic (`ar`) NLP support is required.
+- Whether LLM APIs will be used alongside deterministic analytics.
+- Project lifecycle statuses (`Draft`, `Active`, `Archived`) and final wizard field validation rules.
+- Course deadline and acceptance/grading criteria.
 
-All are tracked in [Open Questions](../06-MEETINGS-AND-DECISIONS/open-questions.md).
+All open items are tracked in [Open Questions](../06-MEETINGS-AND-DECISIONS/open-questions.md).
