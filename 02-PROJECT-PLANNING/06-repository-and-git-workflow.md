@@ -20,66 +20,69 @@ competitive-intelligence-platform/
 │   ├── api-contracts/
 │   └── meeting-notes/
 │
-├── frontend/
+├── frontend/                          # [M2 primary; M6 isolated in analytics-ui/]
 │   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
+│   │   ├── api/                       # Auto-generated OpenAPI TypeScript client
+│   │   ├── components/                # [M2]
+│   │   ├── pages/                     # [M2]
 │   │   ├── features/
-│   │   │   ├── projects/
-│   │   │   ├── executions/
-│   │   │   ├── data-explorer/
-│   │   │   ├── analysis/
-│   │   │   └── reports/
-│   │   ├── api/                 # Generated OpenAPI TypeScript client
-│   │   └── charts/
+│   │   │   ├── projects/              # [M2]
+│   │   │   ├── executions/            # [M2]
+│   │   │   ├── data-explorer/         # [M2]
+│   │   │   └── analytics-ui/          # [M6 ONLY] Charts & report components
+│   │   └── README.md
+│   ├── tests/                         # [M2]
 │   └── README.md
 │
-├── contracts/                   # Shared Pydantic v2 schemas & enums (imported by backend + data-engine)
-│   ├── config.py
-│   ├── records.py
-│   ├── analysis.py
-│   └── enums.py
+├── contracts/                         # [Protected Shared] Pydantic v2 schemas & interfaces
+│   └── README.md
 │
-├── backend/                     # FastAPI application + Alembic + Celery orchestration
+├── backend/                           # [M1] FastAPI + Alembic + Celery orchestration
 │   ├── app/
 │   │   ├── api/
-│   │   ├── core/                # Config, JWT security, SSRF validator
-│   │   ├── models/              # SQLAlchemy ORM models
-│   │   ├── modules/             # auth, workspaces, projects, sources, executions, reports
-│   │   └── workers/             # Celery app & task orchestration wrappers
+│   │   ├── core/
+│   │   ├── models/
+│   │   ├── modules/
+│   │   └── workers/
 │   ├── alembic/
-│   ├── tests/
+│   ├── tests/                         # [M1]
 │   └── README.md
 │
-├── data-engine/                 # Pure Python pipeline modules (testable offline without Celery)
-│   ├── acquisition/
-│   │   ├── connectors/          # httpx, Playwright, Trafilatura, feedparser adapters
-│   │   └── security.py
-│   ├── processing/
+├── data-engine/                       # Pure Python pipeline (1 folder = 1 owner + private tests)
+│   ├── acquisition/                   # [M3]
+│   │   ├── connectors/
+│   │   ├── tests/                     # [M3]
+│   │   └── README.md
+│   ├── processing/                    # [M4]
 │   │   ├── cleaning/
 │   │   ├── deduplication/
-│   │   └── enrichment/
-│   ├── analytics/
+│   │   ├── enrichment/
+│   │   ├── tests/                     # [M4]
+│   │   └── README.md
+│   ├── analytics/                     # [M5]
 │   │   ├── competitors/
-│   │   ├── trends/
 │   │   ├── pricing/
-│   │   └── swot/
-│   ├── reporting/
-│   │   ├── templates/           # Jinja2 + WeasyPrint PDF & CSV/Excel exporters
-│   │   └── generator.py
-│   └── tests/
+│   │   ├── trends/
+│   │   ├── swot/
+│   │   ├── tests/                     # [M5]
+│   │   └── README.md
+│   └── reporting/                     # [M6]
+│       ├── templates/
+│       ├── tests/                     # [M6]
+│       └── README.md
 │
-├── reports/
-│   ├── templates/
-│   └── examples/
+├── tests-e2e/                         # [M6] Cross-layer end-to-end integration tests
+│   └── README.md
 │
-├── infrastructure/
+├── infrastructure/                    # [M1] Docker & deployment
 │   ├── docker/
-│   └── deployment/
+│   ├── deployment/
+│   └── README.md
 │
-├── sample-data/
+├── sample-data/                       # Shared validated JSON fixtures
+│   └── README.md
 ├── .env.example
-├── docker-compose.yml
+├── .gitignore
 └── README.md
 ```
 
@@ -90,23 +93,27 @@ The important point is that **shared contracts, documentation, tests and setup i
 ## 2. Git Collaboration Rules
 
 - Use one shared Git repository.
-- Protect the main branch.
-- Create feature branches for tasks.
-- Use pull requests for integration.
-- Require at least one teammate to review important changes.
-- Do not commit credentials, API keys or private environment files.
+- Protect the `main` branch (no direct commits after initial setup).
+- **Strict directory ownership:** each member modifies **only** files inside their own assigned directory (`README.md` root table) and never touches teammates' code.
+- Create one branch per task using your member prefix (`m1/...` to `m6/...`).
+- Use pull requests for integration, checking `git status` first to confirm no out-of-scope files were changed.
+- Require at least one teammate to review important changes (and all owners to review changes to `contracts/`).
+- Do not commit credentials, API keys or `.env` files.
 - Keep `.env.example` with placeholder variable names.
-- Update the README when setup or interfaces change.
+- Update the relevant `README.md` when setup or interfaces change.
 
-## 3. Suggested Branch Naming
+## 3. Branch Naming Convention
+
+Prefix branches with your member ID (`m1/`–`m6/`) for clear accountability:
 
 ```text
-feature/project-management
-feature/project-config-ui
-feature/web-crawler
-feature/data-cleaning
-feature/competitor-analysis
-feature/report-dashboard
+m1/backend-foundation
+m1/celery-orchestration
+m2/project-wizard-ui
+m3/source-connectors
+m4/data-cleaning-pipeline
+m5/competitor-comparison
+m6/pdf-reports-and-charts
 ```
 
 **Not yet defined:** the Git hosting platform, what counts as an "important change" requiring review, environment variables, and setup instructions.

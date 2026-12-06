@@ -8,16 +8,51 @@ This knowledge base is the main reference for the project. It organizes the proj
 
 Topics that have not been specified yet (API specification, physical database schema, installation guide, user guide, test report, market research) have **not** been created. They should be added once the team has the knowledge. See [What is not documented yet](#what-is-not-documented-yet).
 
+## Developer Start Guide: Where You Work & Strict Git Rules
+
+To minimize Git merge conflicts, **each member works only inside their own assigned directory** and reads the `README.md` inside that folder before coding.
+
+### 1. Directory Ownership Map (Read Before Coding)
+
+| Member | Role | Your Assigned Folder (Write Only Here) | Read-Only Onboarding Guide |
+|---|---|---|---|
+| **M1** | Backend, Orchestration & Infra | `backend/`, `infrastructure/`, `docker-compose.yml`, `.env.example` | [backend/README.md](backend/README.md) · [infrastructure/README.md](infrastructure/README.md) |
+| **M2** | Frontend & UX Shell | `frontend/` *(except `src/features/analytics-ui/` and `src/api/`)* | [frontend/README.md](frontend/README.md) |
+| **M3** | Web Crawling & Scraping | `data-engine/acquisition/` | [data-engine/acquisition/README.md](data-engine/acquisition/README.md) |
+| **M4** | Data Processing & NLP | `data-engine/processing/` | [data-engine/processing/README.md](data-engine/processing/README.md) |
+| **M5** | Intelligence & Analytics | `data-engine/analytics/` | [data-engine/analytics/README.md](data-engine/analytics/README.md) |
+| **M6** | Reporting, Charts & E2E QA | `data-engine/reporting/`, `frontend/src/features/analytics-ui/`, `tests-e2e/` | [reporting/README.md](data-engine/reporting/README.md) · [analytics-ui/README.md](frontend/src/features/analytics-ui/README.md) |
+
+- **Protected Shared Zone:** [contracts/](contracts/README.md) (shared Pydantic v2 schemas — modify only via coordinated PR) and `frontend/src/api/` (auto-generated from OpenAPI).
+- **Shared Fixtures:** [sample-data/](sample-data/README.md) (JSON examples so everyone can work in parallel).
+
+### 2. Mandatory Git Workflow (Zero-Conflict Rules)
+
+1. **Never push directly to `main`.** Always pull the latest `main` first (`git pull origin main`).
+2. **Create your own branch per task** using your member prefix: `m1/...`, `m2/...`, `m3/...`, `m4/...`, `m5/...`, or `m6/...` (e.g., `git checkout -b m3/httpx-connector`).
+3. **Stay strictly inside your directory.** Do **not** touch files belonging to other members. If you need a change in `contracts/` or someone else's folder, ask the owner first.
+4. **Before opening a Pull Request to `main`:** run `git status` to verify you only modified files in your assigned space, never commit `.env` or secrets, and request a review from at least one teammate.
+
+---
+
 ## Structure
 
 ```text
 COMPETITIVE-INTELLIGENCE-PLATFORM/
 ├── README.md
+├── .env.example / .gitignore
 ├── 01-PRODUCT-KNOWLEDGE/            What the product is and how it is designed
-├── 02-PROJECT-PLANNING/             How the team organizes, plans and integrates the work
+├── 02-PROJECT-PLANNING/             Team plan, roles, roadmap, integration & Git rules
 ├── 03-TECHNICAL-SPECIFICATIONS/     Shared data contracts and pipeline behavior
 ├── 04-RESEARCH-AND-ANALYSIS/        Analytical methods and web sources
-└── 06-MEETINGS-AND-DECISIONS/       Decision log and open questions
+├── 06-MEETINGS-AND-DECISIONS/       Decision log and open questions
+├── contracts/                       [Protected] Shared Pydantic v2 schemas (M1 + PR)
+├── sample-data/                     Shared JSON fixtures for parallel work
+├── infrastructure/                  Docker & deployment configs (M1)
+├── backend/                         FastAPI, SQLAlchemy, Alembic, Celery (M1)
+├── frontend/                        React + TypeScript SPA (M2; analytics-ui/ by M6)
+├── data-engine/                     acquisition/ (M3), processing/ (M4), analytics/ (M5), reporting/ (M6)
+└── tests-e2e/                       End-to-end integration tests (M6)
 ```
 
 Folder numbers follow the project's reference documentation tree. Folders `05` (diagrams) and `07` (deliverables) are not present: diagrams live inside the documents they illustrate (see [Diagram index](#diagram-index)), and no deliverable documents can be written yet.
