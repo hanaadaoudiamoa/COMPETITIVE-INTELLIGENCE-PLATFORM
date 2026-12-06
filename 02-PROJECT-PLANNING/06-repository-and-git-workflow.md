@@ -1,36 +1,34 @@
 # Repository and Git Workflow
 
-> **Purpose:** Describe the proposed code repository layout and the Git collaboration rules.
+> **Purpose:** Describe the repository layout and the Git collaboration rules.
 > **Status:** Defined. The conflict-isolated repository layout (**FastAPI + Alembic + Celery + shared `contracts/` + Python `data-engine/` + React/TS**) and Git collaboration rules are established.
 > **Related:** [Technology Stack](../01-PRODUCT-KNOWLEDGE/07-technology-stack.md) · [Task Management and Collaboration](05-task-management-and-collaboration.md) · [Security, Reliability and Compliance](../01-PRODUCT-KNOWLEDGE/08-security-reliability-and-compliance.md)
 
 ---
 
-## 1. Proposed Repository Structure
+## 1. Repository Structure
 
-A shared repository helps all six members integrate their work.
+A shared repository helps all six members work in parallel without conflicts.
 
 ```text
-competitive-intelligence-platform/
+COMPETITIVE-INTELLIGENCE-PLATFORM/
 │
-├── docs/
-│   ├── requirements/
-│   ├── architecture/
-│   ├── diagrams/
-│   ├── api-contracts/
-│   └── meeting-notes/
+├── 01-PRODUCT-KNOWLEDGE/              # Product, architecture, data, stack & security docs
+├── 02-PROJECT-PLANNING/               # Team roles, roadmap, integration & Git rules
+├── 03-TECHNICAL-SPECIFICATIONS/       # Data contracts & pipeline specification
+├── 04-RESEARCH-AND-ANALYSIS/          # Analytical methods & web sources
+├── 06-MEETINGS-AND-DECISIONS/         # Decision log & open questions
 │
 ├── frontend/                          # [M2 primary; M6 isolated in analytics-ui/]
 │   ├── src/
 │   │   ├── api/                       # Auto-generated OpenAPI TypeScript client
 │   │   ├── components/                # [M2]
 │   │   ├── pages/                     # [M2]
-│   │   ├── features/
-│   │   │   ├── projects/              # [M2]
-│   │   │   ├── executions/            # [M2]
-│   │   │   ├── data-explorer/         # [M2]
-│   │   │   └── analytics-ui/          # [M6 ONLY] Charts & report components
-│   │   └── README.md
+│   │   └── features/
+│   │       ├── projects/              # [M2]
+│   │       ├── executions/            # [M2]
+│   │       ├── data-explorer/         # [M2]
+│   │       └── analytics-ui/          # [M6 ONLY] Charts & report components + README.md
 │   ├── tests/                         # [M2]
 │   └── README.md
 │
@@ -86,9 +84,7 @@ competitive-intelligence-platform/
 └── README.md
 ```
 
-The important point is that **shared contracts, documentation, tests and setup instructions live in the repository**.
-
-> **Inference (not a decision):** this knowledge base could become the content of the code repository's `docs/` folder. The team should decide where the documentation lives.
+The documentation, shared contracts, application code, member onboarding READMEs, and tests all live in this single repository.
 
 ## 2. Git Collaboration Rules
 
@@ -116,4 +112,4 @@ m5/competitor-comparison
 m6/pdf-reports-and-charts
 ```
 
-**Not yet defined:** the Git hosting platform, what counts as an "important change" requiring review, environment variables, and setup instructions.
+**Platform & Review Policy:** Hosted on **GitHub**. Changes to `contracts/`, `backend/alembic/`, `docker-compose.yml`, and `.env.example` require review before merging into `main`. Setup instructions live in the root [README.md](../README.md) and each module's `README.md`.
