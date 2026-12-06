@@ -1,7 +1,7 @@
 # Product Scope and Requirements
 
 > **Purpose:** Gather every requirement and scope statement for the platform, and define what the university prototype (MVP) must demonstrate.
-> **Status:** Updated (`2026-12-05`). MVP scope, workspace/auth baseline (`IC-15`, `DQ-07`), alerts deferral (`IC-18`), and analytical module scope (`IC-20`, `IC-27`) are aligned. Demonstration market/sources (`DQ-09`) and final second analytical module (`DQ-08`) remain open.
+> **Status:** Defined. Functional requirements, MVP scope, and deferred features are established. Only the demonstration market/sources and final additional analytical module remain to be selected.
 > **Related:** [Project Overview](01-project-overview.md) · [Functional Architecture](03-functional-architecture.md) · [Development Roadmap](../02-PROJECT-PLANNING/03-development-roadmap.md) · [Open Questions](../06-MEETINGS-AND-DECISIONS/open-questions.md)
 
 ---
@@ -56,7 +56,7 @@ The full security, reliability and compliance list is in [Security, Reliability 
 
 The project plan recommends building an **end-to-end vertical prototype** before expanding.
 
-### 2.1. Agreed MVP features (`2026-12-05`)
+### 2.1. MVP features
 
 | Feature | MVP scope |
 |---|---|
@@ -71,15 +71,15 @@ The project plan recommends building an **end-to-end vertical prototype** before
 | Reporting | Interactive React dashboard + downloadable PDF/CSV report with provenance |
 | Execution history | Run statuses, timestamps, per-source task statuses and error inspection |
 
-### 2.2. Features explicitly deferred from MVP
+### 2.2. Features deferred from MVP
 
-- Multi-workspace administration, user invitations, and granular per-project RBAC matrices (`IC-10`, `IC-15`).
-- Alerts and notification scheduling (`IC-18`, `DQ-07`).
-- Market Analysis, Advanced Forecasting, and Opportunity Detection (`IC-02`).
+- Multi-workspace administration, user invitations, and granular per-project RBAC matrices.
+- Alerts and notification scheduling.
+- Market Analysis, Advanced Forecasting, and Opportunity Detection.
 - Full multi-tenant SaaS billing and production-scale monitoring infrastructure.
 - Large-scale distributed crawling and OpenSearch indexing.
 - Visual drag-and-drop workflow builder.
-- Many third-party integrations.
+- Third-party integrations beyond selected demo APIs/feeds.
 
 ### 2.3. Recommended first end-to-end prototype
 
@@ -94,12 +94,10 @@ The project plan recommends building an **end-to-end vertical prototype** before
 
 This validates the most important architectural path before the platform grows in complexity.
 
-### 2.4. Unified prototype target (`2026-12-05`)
-
-Reconciles the earlier four prototype descriptions (`IC-15`, `IC-27`):
+### 2.4. Unified prototype target
 
 - **Workspace & Auth**: Basic JWT authentication with one auto-created workspace per user (`workspace_id` retained on all projects).
-- **Analyses**: Competitor comparison (required) plus 1–2 additional modules suited to the selected dataset (pending final pick in `DQ-08`).
+- **Analyses**: Competitor comparison (required) plus 1–2 additional modules suited to the selected dataset.
 - **Outputs**: Interactive dashboard (charts, findings, execution history, Data Explorer) + downloadable evidence-backed report.
 
 ### 2.5. Project-level acceptance
@@ -121,12 +119,12 @@ The use case should make it possible to demonstrate:
 
 Select sources that can be accessed and used appropriately. Record the limitations of the dataset, and avoid presenting incomplete collection as a complete picture of the market.
 
-## 3. Still To Define
+## 3. Items to Confirm Before Implementation
 
-- Target users and demonstration market, competitors, and permitted sources (`DQ-09`).
-- Final selection of the additional MVP analytical module(s) alongside Competitor Comparison (`DQ-08`), and whether Arabic (`ar`) NLP support is required.
+- Target users, demonstration market, competitors, and permitted sources.
+- Final selection of the additional MVP analytical module(s) alongside Competitor Comparison, and whether Arabic (`ar`) NLP support is required.
 - Whether LLM APIs will be used alongside deterministic analytics.
-- Project lifecycle statuses (`Draft`, `Active`, `Archived`) and final wizard field validation rules.
+- Exact `Project.status` enum values and final wizard field validation rules.
 - Course deadline and acceptance/grading criteria.
 
-All open items are tracked in [Open Questions](../06-MEETINGS-AND-DECISIONS/open-questions.md).
+Open items are tracked in [Open Questions](../06-MEETINGS-AND-DECISIONS/open-questions.md).

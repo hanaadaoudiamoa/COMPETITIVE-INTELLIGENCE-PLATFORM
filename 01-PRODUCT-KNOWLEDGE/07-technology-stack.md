@@ -1,7 +1,7 @@
 # Technology Stack
 
 > **Purpose:** Record the chosen technologies for the Competitive Intelligence Platform and the reasons behind them.
-> **Status:** Defined (ratified `2026-12-05`). Replaces the earlier non-mandatory Laravel/Scrapy/OpenSearch starting recommendation ([Decision Log](../06-MEETINGS-AND-DECISIONS/decision-log.md)).
+> **Status:** Defined. Establishes the unified Python + TypeScript architecture for the platform.
 > **Related:** [Technical Architecture](05-technical-architecture.md) · [Repository and Git Workflow](../02-PROJECT-PLANNING/06-repository-and-git-workflow.md) · [Decision Log](../06-MEETINGS-AND-DECISIONS/decision-log.md)
 
 ---
@@ -18,10 +18,10 @@ The stack is optimized for **minimum language fragmentation (2 languages total: 
 | API Contract Sync | OpenAPI → TypeScript (`openapi-typescript`) | Auto-generates frontend TypeScript types directly from FastAPI's OpenAPI schema |
 | Backend API | FastAPI (Python), SQLAlchemy + Alembic | Same language as the data engine; native Pydantic validation and automatic Swagger/OpenAPI docs |
 | Shared Contracts | `contracts/` Python package (Pydantic v2) | Single source of truth imported by both `backend/` and `data-engine/` |
-| Relational DB & Search | PostgreSQL (`JSONB` + `tsvector` GIN) | ACID integrity for core entities, `JSONB` for configs/results, built-in full-text search (OpenSearch deferred) |
+| Relational DB & Search | PostgreSQL (`JSONB` + `tsvector` GIN) | ACID integrity for core entities, `JSONB` for configs/results, built-in full-text search |
 | Queue & Orchestration | Redis + Celery (`group` / `chain` / `chord`) | Parallel source fan-out, sequential stage chaining, retries, timeouts, and cancellation |
 | Object Storage | MinIO (S3-compatible) + `boto3` | Stores raw HTML snapshots, scraped files, and generated PDF/CSV reports outside PostgreSQL |
-| Crawling / Scraping | `httpx`, `BeautifulSoup4` (`lxml`), `Trafilatura`, `Playwright`, `feedparser` | Covers static pages, clean article extraction, JS-rendered SPAs, and RSS/Atom feeds cleanly inside Python workers (Scrapy omitted unless deep recursive crawling is needed) |
+| Crawling / Scraping | `httpx`, `BeautifulSoup4` (`lxml`), `Trafilatura`, `Playwright`, `feedparser` | Covers static pages, clean article extraction, JS-rendered SPAs, and RSS/Atom feeds cleanly inside Python workers |
 | Data Processing & NLP | `Pydantic v2`, `Pandas`, `rapidfuzz`, `dateparser`, `lingua-py`, `scikit-learn`, `spaCy` | Validation, tabular cleaning, fuzzy deduplication, multilingual detection, keywords/NER |
 | Intelligence & Analysis | `Pandas`/`NumPy` (quantitative) + LLM API with Pydantic structured outputs (qualitative) | Deterministic price/trend metrics combined with evidence-linked qualitative synthesis (SWOT, comparisons) |
 | Reporting & Exports | `Jinja2` + `WeasyPrint` (PDF), `Pandas` + `openpyxl` (CSV/Excel), Postgres `JSONB` (UI) | Crisp HTML/CSS-to-PDF reports and tabular exports alongside interactive React charts |
@@ -42,8 +42,8 @@ Using **Python** for both the web backend (`FastAPI`) and the data/intelligence 
 | Celery task dispatch (`group`/`chain`/`chord`) | Shared enums & validation rules | Worker-side SSRF re-check before fetch |
 
 ### How Workers Connect to the Backend and Storage
-- **Queue & Orchestration (`DQ-01`)**: FastAPI enqueues execution workflows via **Celery + Redis**. Celery workers invoke pure Python functions inside `data-engine/`.
-- **Persistence (`DQ-02`)**: Workers use the shared repository / SQLAlchemy models for execution, task, and record persistence, and write large raw payloads/reports to **MinIO (`boto3`)**, keeping `data-engine/` functions testable offline in `pytest` without requiring Redis or HTTP callbacks.
+- **Queue & Orchestration**: FastAPI enqueues execution workflows via **Celery + Redis**. Celery workers invoke pure Python functions inside `data-engine/`.
+- **Persistence**: Workers use the shared repository / SQLAlchemy models for execution, task, and record persistence, and write large raw payloads/reports to **MinIO (`boto3`)**, keeping `data-engine/` functions testable offline in `pytest` without requiring Redis or HTTP callbacks.
 
 ---
 

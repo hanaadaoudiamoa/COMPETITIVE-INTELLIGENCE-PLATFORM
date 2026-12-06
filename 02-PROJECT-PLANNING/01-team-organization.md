@@ -46,17 +46,8 @@ The teams own coherent components, but they must work against **shared interface
 
 This organization gives every member a clear technical responsibility while preserving the dependencies needed to build one integrated platform.
 
-## 3. Role Title Variants
+## 3. Role Title Note
 
-The role titles vary slightly across sections. The titles are listed here so they can be unified by the team ([IC-23](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies)).
+The table above gives the canonical role titles used across the repository.
 
-| Member | §1 diagram | §2 heading | §3 matrix | §12 summary |
-|---|---|---|---|---|
-| M1 | Backend & Project Management | Backend and Project Management | Backend | Backend Developer |
-| M2 | Frontend & UX | Frontend and User Experience | Frontend | Frontend Developer |
-| M3 | Web Crawling & Scraping | Web Crawling and Scraping | Acquisition | Data Acquisition Engineer |
-| M4 | Data Processing & Storage | Data Processing and Storage | Processing | Data Processing Engineer |
-| M5 | Competitive Intelligence & Analytics | Competitive Intelligence and Analytics | Analytics | Intelligence Analyst / Data Analyst |
-| M6 | Reporting, Visualization & Integration | Reporting, Visualization, Integration and Quality | Reporting | Reporting & Integration Engineer |
-
-> **Note:** in M1's title, *Project Management* refers to the module that manages **project entities** (create, read, update, delete projects), not to coordinating the team. No member is designated as overall team coordinator; scope and decisions are shared responsibilities ([IC-24](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies)).
+> **Note:** in M1's title, *Project Management* refers to the software module that manages **project entities** (create, read, update, delete projects) and backend orchestration—not coordinating the whole team. Scope and product decisions are shared responsibilities across the team.

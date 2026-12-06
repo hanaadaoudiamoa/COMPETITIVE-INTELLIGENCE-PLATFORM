@@ -1,7 +1,7 @@
 # Pipeline and Execution Specification
 
 > **Purpose:** Specify how an execution runs: what it records, its statuses, how tasks are orchestrated and retried, and what each pipeline stage does.
-> **Status:** Updated (`2026-12-05`). Orchestrator placement (`DQ-01`), worker persistence (`DQ-02`), SSRF enforcement (`DQ-03`), report generation (`DQ-04`), NLP placement (`IC-01`), and execution statuses (`IC-06`) are defined for the FastAPI + Celery + PostgreSQL + MinIO stack.
+> **Status:** Defined for the FastAPI + Celery + PostgreSQL + MinIO architecture. Exact retry/timeout constants and source-specific extraction fields are finalized during implementation.
 > **Related:** [User Journeys and Workflows](../01-PRODUCT-KNOWLEDGE/04-user-journeys-and-workflows.md) · [Technical Architecture](../01-PRODUCT-KNOWLEDGE/05-technical-architecture.md) · [Data Contracts](01-data-contracts.md) · [Analytical Methods](../04-RESEARCH-AND-ANALYSIS/01-analytical-methods.md)
 
 ---
@@ -25,7 +25,7 @@ For the MVP, execution history surfaces run status, timestamps, and per-source t
 
 ## 2. Execution Statuses
 
-An **Execution** does **not** have a `Draft` status (`Draft` belongs to `Project` configuration before an execution is launched — `IC-06` resolved).
+An **Execution** starts at `Queued` (`Draft` belongs only to `Project` configuration before an execution is launched).
 
 ```mermaid
 flowchart LR
@@ -47,7 +47,7 @@ The system distinguishes a **failed source task** from a **failed overall execut
 
 ## 3. Orchestration
 
-### 3.1. Placement & Ownership (`DQ-01`, `DQ-02`)
+### 3.1. Placement & Ownership
 
 - **Orchestrator & Queue**: **FastAPI** validates the launch request, creates the `Execution` and initial `Task` rows in PostgreSQL, and dispatches a **Celery** workflow over **Redis** (`group` of per-source acquisition tasks → `chord` / `chain` into processing → analysis → report generation).
 - **Worker Persistence**: Celery workers wrap pure Python modules from `data-engine/`. Workers persist structured metadata/results through the shared SQLAlchemy repository layer to **PostgreSQL** and write raw snapshots/reports to **MinIO (`boto3`)**.
@@ -95,13 +95,13 @@ Retrieves information from configured external sources using pure Python connect
 | Dynamic Browser Scraper | `Playwright` (headless Chromium) | Renders JS-heavy SPAs/pricing pages where permitted |
 | Source Adapters | `data-engine/acquisition/` | Encapsulates source-specific extraction schemas |
 
-- **SSRF & URL Validation (`DQ-03`)**: Enforced **both** when registering a source in FastAPI **and** right before fetching in the acquisition worker via one shared `core/security.py` validator (blocking private IPs, localhost, metadata endpoints, and non-HTTP/HTTPS schemes).
+- **SSRF & URL Validation**: Enforced **both** when registering a source in FastAPI **and** right before fetching in the acquisition worker via one shared `core/security.py` validator (blocking private IPs, localhost, metadata endpoints, and non-HTTP/HTTPS schemes).
 - Acquisition validates and normalizes extraction output using `ExtractedRecord` (`Pydantic v2`), stores the raw snapshot in MinIO, and saves `DATA_RECORD` metadata in PostgreSQL.
 - Collection rules: [Security, Reliability and Compliance §2](../01-PRODUCT-KNOWLEDGE/08-security-reliability-and-compliance.md#2-lawful-and-safe-source-collection).
 
 ## 5. Processing Stage
 
-Prepares collected information for analysis (`IC-01` resolved: **all cleaning, normalization, deduplication, and NLP enrichment live in Processing**).
+Prepares collected information for analysis. All cleaning, normalization, deduplication, and NLP enrichment operations run in this stage.
 
 | Operation | Tooling | MVP |
 |---|---|---|
@@ -117,7 +117,7 @@ Output: `ProcessedRecord` stored in PostgreSQL (`PROCESSED_RECORD` with `tsvecto
 ## 6. Analysis and Reporting Stages
 
 - **Analysis (`data-engine/analytics/`)**: Runs cross-record business analysis on `ProcessedRecord`s using `Pandas`/`NumPy` (quantitative price/trend metrics) and optional LLM structured synthesis (qualitative competitor comparison & SWOT). Outputs `AnalysisResult` (`ANALYSIS_RESULT` JSONB) with `config_id`, `config_version`, and `evidence[]` links. See [Analytical Methods](../04-RESEARCH-AND-ANALYSIS/01-analytical-methods.md).
-- **Reporting (`data-engine/reporting/`, `DQ-04`)**:
+- **Reporting (`data-engine/reporting/`)**:
   - Interactive dashboards read `ANALYSIS_RESULT` JSON directly via FastAPI and render in React (`Recharts` / `Apache ECharts`).
   - Downloadable reports are generated in Python (**`Jinja2` + `WeasyPrint`** for PDF; **`Pandas` + `openpyxl`** for CSV/Excel), saved to **MinIO**, and recorded in `REPORT` linked to `execution_id` and its `ANALYSIS_RESULT` records.
 
@@ -128,4 +128,4 @@ The team's integration checkpoints 2–5 verify this pipeline step by step. See 
 ## 8. Remaining Parameters to Tune Before Coding
 
 - Exact retry count, backoff delay, and per-task timeout seconds.
-- Exact source-specific extraction fields once the demonstration market and sources (`DQ-09`) are selected.
+- Exact source-specific extraction fields once the demonstration market and sources are selected.

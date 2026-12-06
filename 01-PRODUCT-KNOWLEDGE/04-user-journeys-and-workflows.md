@@ -1,7 +1,7 @@
 # User Journeys and Workflows
 
 > **Purpose:** Describe how a user moves through the platform and how a project turns into intelligence, from the user's point of view.
-> **Status:** Defined at the functional level. Wizard fields and validation rules are an *initial functional proposal*.
+> **Status:** Defined. Describes the user journey, five-step creation wizard, and end-to-end execution workflow for the MVP.
 > **Related:** [Functional Architecture](03-functional-architecture.md) · [Pipeline and Execution Specification](../03-TECHNICAL-SPECIFICATIONS/02-pipeline-and-execution-specification.md) (technical detail of each stage)
 
 ---
@@ -40,14 +40,12 @@ The proposed wizard has five steps.
 | Step | Name | Content |
 |---|---|---|
 | 1 | General information | Project name · Description · Optional industry or market context |
-| 2 | Intelligence objectives | Competitor analysis · Price monitoring · Market trends · Product or technology innovation · Other supported objectives |
-| 3 | Research configuration | Topics · Keywords and phrases · Geographic scope · Time range · Language, where relevant · Other filters relevant to the selected analysis |
-| 4 | Data sources | User-provided URLs · Websites and portals · Marketplaces · Industry publications and reports · Supported external APIs |
+| 2 | Intelligence objectives | Competitor monitoring · Price tracking · Market trends · Innovation tracking · Other supported objectives |
+| 3 | Research configuration | Topics · Keywords and phrases · Geographic scope · Time range · Language, where relevant · Analysis modules to run |
+| 4 | Data sources | User-provided URLs (with competitor name/label) · Websites and portals · RSS feeds · Supported external APIs |
 | 5 | Review and launch | Validate the configuration · Review sources and selected analyses · Save as draft or launch an execution |
 
-A project can be saved as a draft; not every field needs to be completed at creation. The project is validated before an execution is launched.
-
-This is an initial functional proposal. The final fields and validation rules are to be defined during detailed requirements work. The structured form of the configuration is shown in [Data Contracts](../03-TECHNICAL-SPECIFICATIONS/01-data-contracts.md#1-project-configuration).
+A project can be saved as a draft; not every field needs to be completed at creation. The project is validated before an execution is launched. The structured form of the configuration is shown in [Data Contracts](../03-TECHNICAL-SPECIFICATIONS/01-data-contracts.md#1-project-configuration).
 
 ## 3. End-to-End Intelligence Workflow
 

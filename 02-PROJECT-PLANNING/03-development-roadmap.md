@@ -1,7 +1,7 @@
 # Development Roadmap
 
 > **Purpose:** Present the product roadmap, the recommended next steps and the six-week team plan side by side.
-> **Status:** Pending Clarification. Three planning views exist, and the relationship between them is not defined ([IC-03](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies)). The six-week schedule is an *example* to adapt to the actual course deadline and member availability.
+> **Status:** Defined. We follow the **vertical end-to-end prototype** strategy mapped onto a **six-week incremental schedule** (contracts first, parallel development, and five integration checkpoints). Adapt dates to the actual course deadline.
 > **Related:** [Product Scope and Requirements](../01-PRODUCT-KNOWLEDGE/02-product-requirements.md) · [Integration Strategy](04-integration-strategy.md)
 
 ---
@@ -80,9 +80,7 @@ flowchart TB
 
 Do not wait until the final week to integrate. Each team should provide a small working component early. Checkpoints: [Integration Strategy](04-integration-strategy.md).
 
-## 5. Points to Clarify
+## 5. Schedule Notes
 
-- Which planning view governs the university project, and how the 6 product phases map to the 6-week plan ([IC-03](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies)).
-- The actual course deadline and dates.
-
-*(Resolved `2026-12-05`: `IC-01` NLP enrichment moved to Phase 3 Data Processing; `IC-02` Market Analysis/Forecasting/Opportunity Detection moved to Phase 6 deferred; `IC-07` immutable `PROJECT_CONFIG` versioning in MVP vs diff/rollback in Phase 6.)*
+- Adapt the six-week calendar milestones to the actual course deadline and team availability.
+- Immutable `PROJECT_CONFIG` version snapshots are part of the MVP from Week 1; advanced configuration diffs and rollback UI belong to Phase 6.

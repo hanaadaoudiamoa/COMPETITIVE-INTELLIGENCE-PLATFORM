@@ -16,15 +16,15 @@ The analysis layer turns processed data into information relevant to the user's 
 | Trend Detection | Identify changes and recurring patterns over time | Phase 4 | Candidate *"where the data supports it"* |
 | Price Monitoring | Track and compare available price information | Phase 4 | Candidate *"if prices are available"* |
 | SWOT Analysis | Organize strengths, weaknesses, opportunities and threats | Phase 4 | Candidate (*basic SWOT* grounded in evidence) |
-| Market Analysis | Organize information about a market or industry | Phase 6 (deferred) | Deferred from MVP (`IC-02`) |
-| Forecasting | Estimate possible future patterns when sufficient data exists | Phase 6 (deferred) | Deferred from MVP (`IC-02`) |
-| Opportunity Detection | Identify signals that may deserve further investigation | Phase 6 (deferred) | Deferred from MVP (`IC-02`) |
+| Market Analysis | Organize information about a market or industry | Phase 6 | Deferred post-MVP |
+| Forecasting | Estimate possible future patterns when sufficient data exists | Phase 6 | Deferred post-MVP |
+| Opportunity Detection | Identify signals that may deserve further investigation | Phase 6 | Deferred post-MVP |
 
-The MVP requires **Competitor Comparison plus 1–2 additional modules** chosen from Trend Detection, Price Monitoring, or Basic SWOT once the demonstration dataset is finalized (`DQ-08`, `DQ-09`). The repository proposal contains `data-engine/analytics/competitors`, `trends`, `pricing`, and `swot` folders.
+The MVP requires **Competitor Comparison plus 1–2 additional modules** chosen from Trend Detection, Price Monitoring, or Basic SWOT once the demonstration dataset is finalized. The repository layout contains `data-engine/analytics/competitors`, `trends`, `pricing`, and `swot` folders.
 
 ## 2. Objectives and Analyses
 
-The project-creation wizard captures **objectives** (user-facing goals) separately from **`analysis.modules`** (executable analyzers) (`IC-09` resolved). Note: *innovation* (`IC-08`) is treated as a user objective or keyword theme mapped to Trend Detection / Competitor Comparison rather than a separate MVP analyzer.
+The project-creation wizard captures **objectives** (user-facing goals) separately from **`analysis.modules`** (executable analyzers). Note: *innovation* is treated as a user objective or keyword theme mapped to Trend Detection / Competitor Comparison rather than a separate MVP analyzer.
 
 ## 3. Analytical Principles
 

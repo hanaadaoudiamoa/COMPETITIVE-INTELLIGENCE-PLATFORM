@@ -1,7 +1,7 @@
 # Data Architecture
 
 > **Purpose:** Describe the conceptual data model, data-design rules, storage architecture and data-governance principles.
-> **Status:** Updated (`2026-12-05`). Incorporates provenance fixes (`IC-04`, `IC-11`, `IC-13`, `IC-14`) and agreed storage architecture (`IC-26`: PostgreSQL + MinIO). Physical schema (exact column types, constraints and indexes) will be defined in Alembic migrations.
+> **Status:** Defined (conceptual model). Physical column types, constraints, and indexes are defined in `backend/alembic/`.
 > **Related:** [Data Contracts](../03-TECHNICAL-SPECIFICATIONS/01-data-contracts.md) · [Technical Architecture](05-technical-architecture.md) · [Security, Reliability and Compliance](08-security-reliability-and-compliance.md)
 
 ---
@@ -141,13 +141,10 @@ erDiagram
     }
 ```
 
-### Resolved conceptual gaps (`2026-12-05`)
+### Details to finalize in Alembic physical schema
 
-- `PROJECT_CONFIG ||--o{ EXECUTION` relationship added (`IC-04`).
-- `PROCESSED_RECORD` added and linked to `DATA_RECORD` via `raw_record_id` (`IC-13`).
-- `REPORT` now links directly to `EXECUTION` (`execution_id`) and can reference multiple `ANALYSIS_RESULT` rows (`IC-11`).
-- `ANALYSIS_RESULT` carries `config_id` and `config_version` (`IC-14`).
-- Still to finalize in physical schema (Alembic): exact enum values (`status`, `source_type`, `task_type`, `format`, `role`), indexes, and project-level permissions (`IC-10`, deferred from MVP).
+- Exact enum values (`status`, `source_type`, `task_type`, `format`, `role`), database indexes, and `ON DELETE` rules.
+- Project-level permissions and multi-workspace sharing rules (deferred post-MVP).
 
 ## 3. Data-Design Rules
 
@@ -162,13 +159,11 @@ erDiagram
 
 ## 4. Storage Architecture
 
-Aligned with our ratified stack ([Technology Stack](07-technology-stack.md)):
-
 | Storage component | Implementation | Typical content |
 |---|---|---|
 | **Relational database & JSON store** | **PostgreSQL** (`JSONB` + `tsvector` GIN) | Users, workspaces, projects, versioned configs, executions, task metadata, extracted/processed records, structured analysis results, report metadata, and full-text search index |
 | **Object storage** | **MinIO** (S3-compatible) | Raw HTML pages, screenshots, downloaded documents, large snapshots, and generated PDF/CSV/Excel report files |
-| **Dedicated search / analytics DB** | *Deferred* | OpenSearch and separate OLAP storage are deferred; PostgreSQL `tsvector` + `JSONB` cover v1 search and analytics queries |
+| **Dedicated search / analytics DB** | *Deferred* | PostgreSQL `tsvector` + `JSONB` cover v1 search and analytics queries; dedicated search/OLAP engines are deferred until scale justifies them |
 
 ### Which layer writes where
 
@@ -178,9 +173,7 @@ Aligned with our ratified stack ([Technology Stack](07-technology-stack.md)):
 | Data Acquisition | MinIO (raw HTML/snapshots) + PostgreSQL (`COLLECTION`, `DATA_RECORD` metadata) |
 | Data Processing | PostgreSQL (`PROCESSED_RECORD` with `tsvector` indexable text) |
 | Intelligence and Analytics | PostgreSQL (`ANALYSIS_RESULT` JSONB) |
-| Reporting and Alerts | PostgreSQL (`REPORT` metadata) + MinIO (PDF/CSV/Excel artifacts) |
-
-*(Reconciles `IC-26`: Raw snapshots live in MinIO; structured extracted records, processed records, and analysis results live in PostgreSQL; OpenSearch is deferred.)*
+| Reporting | PostgreSQL (`REPORT` metadata) + MinIO (PDF/CSV/Excel artifacts) |
 
 ## 5. Data Governance
 

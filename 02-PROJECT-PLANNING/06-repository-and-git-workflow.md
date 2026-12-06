@@ -1,7 +1,7 @@
 # Repository and Git Workflow
 
 > **Purpose:** Describe the proposed code repository layout and the Git collaboration rules.
-> **Status:** Updated (`2026-12-05`). Layout aligned with the ratified stack (**FastAPI + Alembic + Celery + shared `contracts/` + Python `data-engine/` + React/TS**); Git rules are defined.
+> **Status:** Defined. The conflict-isolated repository layout (**FastAPI + Alembic + Celery + shared `contracts/` + Python `data-engine/` + React/TS**) and Git collaboration rules are established.
 > **Related:** [Technology Stack](../01-PRODUCT-KNOWLEDGE/07-technology-stack.md) · [Task Management and Collaboration](05-task-management-and-collaboration.md) · [Security, Reliability and Compliance](../01-PRODUCT-KNOWLEDGE/08-security-reliability-and-compliance.md)
 
 ---

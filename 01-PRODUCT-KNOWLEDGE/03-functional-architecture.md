@@ -1,7 +1,7 @@
 # Functional Architecture
 
 > **Purpose:** Describe who uses the platform, what functional areas a project exposes, and how the user interface is structured.
-> **Status:** Partially Defined. The role model and UI structure are *initial proposals*; the permission matrix is not defined.
+> **Status:** Defined for MVP. Six project workspace areas and team UI ownership are established; multi-user workspace RBAC is deferred post-MVP.
 > **Related:** [User Journeys and Workflows](04-user-journeys-and-workflows.md) · [Technical Architecture](05-technical-architecture.md) · [Roles and Responsibilities](../02-PROJECT-PLANNING/02-roles-and-responsibilities.md) (team roles, not user roles)
 
 ---
@@ -16,9 +16,7 @@ The initial role model contains three principal roles.
 |---|---|
 | Platform Administrator | Operates and administers the platform and its shared services |
 | Workspace Owner / Admin | Manages a workspace, its members and its projects |
-| Project Member / Analyst | Configures, executes and consults projects according to assigned permissions |
-
-> **Note:** the relationship diagram below labels the third role *Workspace Member*. See [IC-10](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies).
+| Workspace Member / Analyst | Configures, executes and consults projects according to assigned permissions |
 
 ### 1.2. User and workspace relationship
 
@@ -57,11 +55,11 @@ flowchart TB
 - Authorization rules are enforced by the backend and checked for every relevant operation.
 - Access checks must prevent users from accessing projects outside their permissions.
 
-**Not yet defined:** the per-role permission matrix, the project-level permission model, and how administrator access to private content is restricted.
+**MVP scope:** Each user receives one auto-created workspace upon registration (`Workspace Owner`). Fine-grained multi-user role matrices and project-level permissions are deferred post-MVP.
 
 ## 2. Functional Areas of a Project
 
-A project is the main functional unit of the platform. Its workspace exposes **six standardized MVP areas/tabs** (`IC-25` resolved; *Alerts* is deferred from MVP per `IC-18` / `DQ-07`):
+A project is the main functional unit of the platform. Its workspace exposes **six MVP areas/tabs** (Alerts are deferred post-MVP):
 
 | Project area | Purpose |
 |---|---|
@@ -164,4 +162,4 @@ The project interface should make the relationship between configuration, execut
 
 ### 4.3. UI ownership in the team
 
-The general frontend shell, navigation, forms, project pages, and **Data Explorer** table UI are owned by **M2** (backed by FastAPI endpoints and M4's processed-record / quality fields, resolving `IC-22`). Analytical result presentation and reporting components are owned by **M6**. M2 and M6 share one integrated project dashboard. See [Roles and Responsibilities](../02-PROJECT-PLANNING/02-roles-and-responsibilities.md#3-boundary-between-member-2-and-member-6).
+The general frontend shell, navigation, forms, project pages, and **Data Explorer** table UI are owned by **M2** (backed by FastAPI endpoints and M4's processed-record and quality fields). Analytical result presentation and reporting components are owned by **M6** inside `frontend/src/features/analytics-ui/`. M2 and M6 share one integrated project dashboard. See [Roles and Responsibilities](../02-PROJECT-PLANNING/02-roles-and-responsibilities.md#3-boundary-between-member-2-and-member-6).

@@ -1,7 +1,7 @@
 # Technical Architecture
 
 > **Purpose:** Describe the logical layers of the system, the backend modules, how the layers interact, and the architectural principles and design options.
-> **Status:** Partially Defined. The layering and principles are defined; the architecture is an *initial proposal*, and several interface and ownership points are pending.
+> **Status:** Defined. Logical layers, backend modules, FastAPI/Celery orchestration, and architectural principles are established.
 > **Related:** [Technology Stack](07-technology-stack.md) · [Data Architecture](06-data-architecture.md) · [Pipeline and Execution Specification](../03-TECHNICAL-SPECIFICATIONS/02-pipeline-and-execution-specification.md) · [Decision Log](../06-MEETINGS-AND-DECISIONS/decision-log.md)
 
 ---
@@ -25,10 +25,9 @@ flowchart TB
     ACQ["Data Acquisition"]
     PROC["Data Processing"]
     INTEL["Intelligence and Analytics"]
-    REPORT["Reporting and Alerts"]
-    DB[("Relational Database")]
-    OBJ[("Object Storage")]
-    SEARCH[("Search Index")]
+    REPORT["Reporting and Exports"]
+    DB[("PostgreSQL (Data + Search)")]
+    OBJ[("MinIO Object Storage")]
 
     USER --> UI
     UI --> API
@@ -41,8 +40,8 @@ flowchart TB
     PROC --> INTEL
     INTEL --> REPORT
     ACQ --> OBJ
+    ACQ --> DB
     PROC --> DB
-    PROC --> SEARCH
     INTEL --> DB
     REPORT --> DB
     REPORT --> OBJ
@@ -71,7 +70,7 @@ flowchart TB
 | Source Management | Source registration and configuration |
 | Execution Management | Runs, tasks and status |
 | Report Management | Report metadata and access |
-| Notification Management | Alerts and user notifications |
+| Notification Management | Execution status events *(alert rules deferred post-MVP)* |
 
 ## 4. Workflow Orchestration Layer
 
@@ -86,9 +85,7 @@ The orchestration layer:
 7. Starts downstream stages when prerequisites are satisfied.
 8. Marks the execution as completed, partially completed, failed or cancelled.
 
-Statuses, retry flow and orchestration capabilities: [Pipeline and Execution Specification](../03-TECHNICAL-SPECIFICATIONS/02-pipeline-and-execution-specification.md).
-
-> **Pending:** which component hosts the orchestrator, and which team member owns it, are not specified ([DQ-01](../06-MEETINGS-AND-DECISIONS/open-questions.md#2-decisions-requiring-clarification)).
+**Placement & Ownership:** FastAPI receives the launch request, validates the configuration, creates the `Execution` and `Task` records, and dispatches the Celery workflow over Redis (owned by Member 1). Statuses, retry flow, and orchestration capabilities are specified in [Pipeline and Execution Specification](../03-TECHNICAL-SPECIFICATIONS/02-pipeline-and-execution-specification.md).
 
 ## 5. Data Acquisition Layer
 
@@ -105,10 +102,8 @@ Contains the crawling, scraping and API connector implementations. A connector s
 | Deduplication | Trend detection |
 | Classification | Price monitoring |
 | Entity extraction | SWOT analysis |
-| NLP enrichment | Forecasting |
-| | Opportunity detection |
-
-> **Note:** the roadmap places *NLP enrichment* under the Intelligence Engine phase ([IC-01](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies)).
+| NLP enrichment | Forecasting *(post-MVP)* |
+| | Opportunity detection *(post-MVP)* |
 
 ## 7. Storage
 
@@ -177,9 +172,7 @@ flowchart TB
 
 ### 10.1. Separate collection settings from analysis settings
 
-The **collection configuration** defines what information the system should retrieve. The **analysis configuration** defines what the system should do with the collected information. For example, a project may collect information from 20 competitors but only run price monitoring and innovation analysis. These are related but distinct concerns and should be modeled separately.
-
-> **Note:** the illustrative configuration JSON holds both in one structure ([IC-09](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies)).
+The **collection configuration** defines what information the system retrieves, and the **analysis configuration** defines what analytical modules run on the collected dataset. They are modeled as distinct `collection` and `analysis` blocks inside `PROJECT_CONFIG.settings` ([Data Contracts §1](../03-TECHNICAL-SPECIFICATIONS/01-data-contracts.md#1-project-configuration)).
 
 ### 10.2. Configurable pipeline versus visual workflow builder
 

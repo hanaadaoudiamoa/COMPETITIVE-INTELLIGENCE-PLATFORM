@@ -64,58 +64,53 @@ Folder numbers follow the project's reference documentation tree. Folders `05` (
 | Document | Content | Status |
 |---|---|---|
 | [Project Overview](01-PRODUCT-KNOWLEDGE/01-project-overview.md) | Context, vision, value proposition, core concepts, terminology | Defined |
-| [Product Scope and Requirements](01-PRODUCT-KNOWLEDGE/02-product-requirements.md) | Stated requirements, MVP scope, deferred features, demo use case | Updated (MVP aligned) |
-| [Functional Architecture](01-PRODUCT-KNOWLEDGE/03-functional-architecture.md) | User roles and permissions, 6 project areas, reporting outputs, UI structure | Updated (6 tabs aligned) |
+| [Product Scope and Requirements](01-PRODUCT-KNOWLEDGE/02-product-requirements.md) | Stated requirements, MVP scope, deferred features, demo use case | Defined |
+| [Functional Architecture](01-PRODUCT-KNOWLEDGE/03-functional-architecture.md) | User roles, 6 project areas, reporting outputs, UI structure | Defined |
 | [User Journeys and Workflows](01-PRODUCT-KNOWLEDGE/04-user-journeys-and-workflows.md) | Main user journey, creation wizard, end-to-end workflow, multiple executions | Defined |
-| [Technical Architecture](01-PRODUCT-KNOWLEDGE/05-technical-architecture.md) | Layers, backend modules, orchestration, principles, design options | Partially Defined |
-| [Data Architecture](01-PRODUCT-KNOWLEDGE/06-data-architecture.md) | Entities, ERD, data-design rules, storage, data governance | Updated (provenance aligned) |
-| [Technology Stack](01-PRODUCT-KNOWLEDGE/07-technology-stack.md) | Ratified stack: FastAPI, Celery, PostgreSQL, Redis, MinIO, React + TS | Defined |
-| [Security, Reliability and Compliance](01-PRODUCT-KNOWLEDGE/08-security-reliability-and-compliance.md) | Application security, lawful and safe collection, reliability | Defined (principles) |
+| [Technical Architecture](01-PRODUCT-KNOWLEDGE/05-technical-architecture.md) | Layers, backend modules, FastAPI/Celery orchestration, architectural principles | Defined |
+| [Data Architecture](01-PRODUCT-KNOWLEDGE/06-data-architecture.md) | Entities, ERD, data-design rules, PostgreSQL + MinIO storage, data governance | Defined |
+| [Technology Stack](01-PRODUCT-KNOWLEDGE/07-technology-stack.md) | FastAPI, Celery, PostgreSQL, Redis, MinIO, React + TS, Python data engine | Defined |
+| [Security, Reliability and Compliance](01-PRODUCT-KNOWLEDGE/08-security-reliability-and-compliance.md) | Application security, lawful collection, dual SSRF checks, reliability | Defined (principles) |
 
 ### 02 — Project Planning
 
 | Document | Content | Status |
 |---|---|---|
-| [Team Organization](02-PROJECT-PLANNING/01-team-organization.md) | Three teams, six roles, role title variants | Defined |
-| [Roles and Responsibilities](02-PROJECT-PLANNING/02-roles-and-responsibilities.md) | Per-member missions and deliverables, responsibility matrix, unowned components | Defined |
-| [Development Roadmap](02-PROJECT-PLANNING/03-development-roadmap.md) | Six product phases, next steps, six-week plan | Pending Clarification |
+| [Team Organization](02-PROJECT-PLANNING/01-team-organization.md) | Three teams, six roles, module ownership | Defined |
+| [Roles and Responsibilities](02-PROJECT-PLANNING/02-roles-and-responsibilities.md) | Per-member missions and deliverables, responsibility matrix, shared infra ownership | Defined |
+| [Development Roadmap](02-PROJECT-PLANNING/03-development-roadmap.md) | Six product phases, vertical prototype, six-week plan | Defined |
 | [Integration Strategy](02-PROJECT-PLANNING/04-integration-strategy.md) | Component flow, parallel handoffs, five checkpoints, Definition of Done | Defined |
 | [Task Management and Collaboration](02-PROJECT-PLANNING/05-task-management-and-collaboration.md) | Meetings, Kanban board, statuses, planning workflow | Defined |
-| [Repository and Git Workflow](02-PROJECT-PLANNING/06-repository-and-git-workflow.md) | Repository layout, Git rules, branch naming | Partially Defined |
+| [Repository and Git Workflow](02-PROJECT-PLANNING/06-repository-and-git-workflow.md) | Conflict-isolated repository layout, Git rules, `m1/`–`m6/` branch naming | Defined |
 | [Task Engineering Methodology](02-PROJECT-PLANNING/07-task-engineering-methodology.md) | 5-level decomposition, task spec template, context isolation, DoR/DoD | Defined |
-| [Task Registry](02-PROJECT-PLANNING/08-task-registry.md) | Central index of candidate tasks (`M1-T01`–`M6-T10`) | Proposed (baseline) |
+| [Task Registry](02-PROJECT-PLANNING/08-task-registry.md) | Central index of tasks (`M1-T00`–`M6-T07`) | Active baseline |
 
 ### 03 — Technical Specifications
 
 | Document | Content | Status |
 |---|---|---|
-| [Data Contracts](03-TECHNICAL-SPECIFICATIONS/01-data-contracts.md) | Configuration, extracted record, processed record, analysis result | Updated (aligned with ERD) |
-| [Pipeline and Execution Specification](03-TECHNICAL-SPECIFICATIONS/02-pipeline-and-execution-specification.md) | Execution record, statuses, Celery orchestration, retries, stage operations | Updated (orchestration aligned) |
+| [Data Contracts](03-TECHNICAL-SPECIFICATIONS/01-data-contracts.md) | Configuration, extracted record, processed record, analysis result | Defined (contract level) |
+| [Pipeline and Execution Specification](03-TECHNICAL-SPECIFICATIONS/02-pipeline-and-execution-specification.md) | Execution lifecycle, Celery orchestration, retries, SSRF, stage operations | Defined |
 
 ### 04 — Research and Analysis
 
 | Document | Content | Status |
 |---|---|---|
-| [Analytical Methods](04-RESEARCH-AND-ANALYSIS/01-analytical-methods.md) | Candidate modules, selection, principles, M5 scope | Partially Defined |
-| [Web Sources and Data Collection](04-RESEARCH-AND-ANALYSIS/02-web-sources-and-data-collection.md) | Source types, discovery options, prototype source guidance | Partially Defined |
+| [Analytical Methods](04-RESEARCH-AND-ANALYSIS/01-analytical-methods.md) | MVP vs deferred modules, analytical principles, M5 scope | Defined (pending demo dataset) |
+| [Web Sources and Data Collection](04-RESEARCH-AND-ANALYSIS/02-web-sources-and-data-collection.md) | Source types, discovery options, prototype source guidance | Defined (pending demo market) |
 
 ### 06 — Meetings and Decisions
 
 | Document | Content |
 |---|---|
-| [Decision Log](06-MEETINGS-AND-DECISIONS/decision-log.md) | Stated requirements, recommendations and open options |
-| [Open Questions](06-MEETINGS-AND-DECISIONS/open-questions.md) | Inconsistencies (IC), decisions to clarify (DQ), missing information |
+| [Decision Log](06-MEETINGS-AND-DECISIONS/decision-log.md) | Core architectural, technical, and scope decisions |
+| [Open Questions](06-MEETINGS-AND-DECISIONS/open-questions.md) | Remaining domain and scheduling choices before coding |
 
 ## How the documentation is organized
 
 - **One subject per document, one authoritative place per topic.** When a topic is relevant elsewhere, documents link to it instead of repeating it.
-- **Header block.** Each document starts with its purpose, information status and related documents.
-- **Information status:**
-  - **Defined**: explicitly stated in the project documentation.
-  - **Partially Defined**: the structure exists, but details are missing.
-  - **Pending Clarification**: the documentation conflicts or leaves the choice open.
-- **Inferences** are labelled *Inference (not a decision)*. **Inconsistencies** are never resolved silently; they point to an `IC-xx` item in [Open Questions](06-MEETINGS-AND-DECISIONS/open-questions.md).
-- **Member references** use M1 to M6, as in the team plan.
+- **Header block.** Each document starts with its purpose, status, and related documents.
+- **Member references** use M1 to M6, matching the directory ownership map above.
 
 ### Suggested reading paths
 
@@ -125,7 +120,7 @@ Folder numbers follow the project's reference documentation tree. Folders `05` (
 | M1 or M2 (platform) | [Functional Architecture](01-PRODUCT-KNOWLEDGE/03-functional-architecture.md), [Technical Architecture](01-PRODUCT-KNOWLEDGE/05-technical-architecture.md), [Data Architecture](01-PRODUCT-KNOWLEDGE/06-data-architecture.md) |
 | M3 or M4 (data engineering) | [Pipeline Specification](03-TECHNICAL-SPECIFICATIONS/02-pipeline-and-execution-specification.md), [Data Contracts](03-TECHNICAL-SPECIFICATIONS/01-data-contracts.md), [Web Sources](04-RESEARCH-AND-ANALYSIS/02-web-sources-and-data-collection.md), [Security](01-PRODUCT-KNOWLEDGE/08-security-reliability-and-compliance.md) |
 | M5 or M6 (intelligence and integration) | [Analytical Methods](04-RESEARCH-AND-ANALYSIS/01-analytical-methods.md), [Data Contracts](03-TECHNICAL-SPECIFICATIONS/01-data-contracts.md), [Integration Strategy](02-PROJECT-PLANNING/04-integration-strategy.md) |
-| Preparing the Week 1 meeting | [Open Questions](06-MEETINGS-AND-DECISIONS/open-questions.md) (items marked ⚑), [Decision Log](06-MEETINGS-AND-DECISIONS/decision-log.md), [Task Registry](02-PROJECT-PLANNING/08-task-registry.md) |
+| Preparing kickoff | [Open Questions](06-MEETINGS-AND-DECISIONS/open-questions.md), [Decision Log](06-MEETINGS-AND-DECISIONS/decision-log.md), [Task Registry](02-PROJECT-PLANNING/08-task-registry.md) |
 
 ## Diagram index
 
@@ -160,7 +155,7 @@ These documents from the reference tree were **not created** because no informat
 | Module specifications | Detailed design per module |
 | Work breakdown structure | Tasks beyond the per-member deliverables already in [Roles and Responsibilities](02-PROJECT-PLANNING/02-roles-and-responsibilities.md) |
 | Competitive analysis / existing solutions | Market research on the chosen demonstration market and existing tools |
-| Installation guide, user guide | A working application and a chosen stack |
+| Installation guide, user guide | A working application |
 | Testing report, final project report, presentation outline | Completed work and test results |
 
 ## Adding new documentation

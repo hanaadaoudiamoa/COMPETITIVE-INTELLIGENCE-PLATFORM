@@ -1,7 +1,7 @@
 # Project Overview
 
 > **Purpose:** Describe what the Competitive Intelligence Platform is, why it exists and the core concepts every team member needs.
-> **Status:** Defined (product vision); the university context is defined, while dates and final scope are pending (see [Open Questions](../06-MEETINGS-AND-DECISIONS/open-questions.md)).
+> **Status:** Defined. The product vision, team structure, and architecture baseline are established; the team is starting contract definition and implementation.
 > **Related:** [Product Scope and Requirements](02-product-requirements.md) · [Technical Architecture](05-technical-architecture.md) · [Team Organization](../02-PROJECT-PLANNING/01-team-organization.md)
 
 ---

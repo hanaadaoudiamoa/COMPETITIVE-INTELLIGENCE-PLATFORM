@@ -1,7 +1,7 @@
 # Roles and Responsibilities
 
 > **Purpose:** Detail each member's mission, responsibilities and deliverables, and show who leads and who contributes in each work area.
-> **Status:** Defined (suggested plan). Some platform components have no assigned owner (see Section 4).
+> **Status:** Defined. Each member's mission, deliverables, and shared infrastructure ownership are established.
 > **Related:** [Team Organization](01-team-organization.md) · [Integration Strategy](04-integration-strategy.md) · [Data Contracts](../03-TECHNICAL-SPECIFICATIONS/01-data-contracts.md)
 
 ---
@@ -143,16 +143,13 @@ Although each member has an owner role, these activities belong to the entire te
 - Preparing the final presentation.
 - Documenting decisions and limitations.
 
-## 5. Component Ownership Clarifications (`2026-12-05`)
+## 5. Additional Platform & Shared Ownership
 
-Resolved ownership for previously unassigned components:
-
-| Component | Owner / Resolution |
+| Component | Owner / Scope |
 |---|---|
-| Workflow orchestrator, Celery queue, task dispatch, retries, idempotency (`IC-16`) | **M1** (FastAPI + Celery orchestration wrapper) |
-| Object storage (MinIO) & PostgreSQL `tsvector` search (`IC-17`) | **M1** provisions MinIO/Postgres infrastructure & repository helpers; **M3** writes raw snapshots, **M6** writes PDF/CSV reports |
-| Data Explorer & Raw/Processed data views (`IC-22`) | **M2** (UI table shell) + **M1** (API endpoints) + **M4** (processed record & quality fields) |
-| Shared `contracts/` schemas (`IC-28`) | Co-owned via PRs: **M1** (configs/executions/migrations), **M3** (`ExtractedRecord`), **M4** (`ProcessedRecord`), **M5** (`AnalysisResult`) |
-| Workspace & basic JWT auth in MVP (`IC-15`) | **M1** (1 auto-created workspace per user; multi-user RBAC UI deferred) |
-| Alerts and notifications (`IC-18`) | **Deferred from MVP** |
-| Production audit logs, backups, monitoring | **Deferred from MVP** (basic structured logging in Docker/FastAPI) |
+| Workflow orchestrator, Celery queue, task dispatch, retries, idempotency | **M1** (FastAPI + Celery orchestration wrapper) |
+| Object storage (MinIO) & PostgreSQL `tsvector` search | **M1** provisions MinIO/Postgres infrastructure & repository helpers; **M3** writes raw snapshots, **M6** writes PDF/CSV reports |
+| Data Explorer & Raw/Processed data views | **M2** (UI table shell) + **M1** (API endpoints) + **M4** (processed record & quality fields) |
+| Shared `contracts/` schemas | Co-owned via PRs: **M1** (configs/executions/migrations), **M3** (`ExtractedRecord`), **M4** (`ProcessedRecord`), **M5** (`AnalysisResult`) |
+| Workspace & basic JWT auth in MVP | **M1** (1 auto-created workspace per user; multi-user RBAC UI deferred) |
+| Alerts, multi-workspace RBAC, production audit logs & monitoring | **Deferred post-MVP** (basic structured logging in Docker/FastAPI) |

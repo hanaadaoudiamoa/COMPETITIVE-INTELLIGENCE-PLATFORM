@@ -1,7 +1,7 @@
 # Data Contracts
 
 > **Purpose:** Define the shared Pydantic data structures exchanged between components (`backend/`, `data-engine/`, and `frontend/` via OpenAPI): project configuration, extracted (raw) records, processed records and analysis results.
-> **Status:** Updated (`2026-12-05`). Provenance fields (`record_id`, `raw_record_id`, `config_id`, `config_version`) and configuration separation (`collection` vs `analysis`) are aligned with the ERD ([IC-05, IC-09, IC-13, IC-14](../06-MEETINGS-AND-DECISIONS/open-questions.md#1-open-inconsistencies)). Exact field-level constraints and Pydantic models live in the shared `contracts/` package.
+> **Status:** Defined at contract level. Exact Pydantic v2 models and field-level validators live in the shared `contracts/` package.
 > **Related:** [Data Architecture](../01-PRODUCT-KNOWLEDGE/06-data-architecture.md) · [Pipeline and Execution Specification](02-pipeline-and-execution-specification.md) · [Roles and Responsibilities](../02-PROJECT-PLANNING/02-roles-and-responsibilities.md)
 
 ---
@@ -20,7 +20,7 @@ flowchart LR
 
 ## 1. Project Configuration (`PROJECT_CONFIG.settings`)
 
-Configuration is versioned on the `PROJECT_CONFIG` database row (`id`, `version`), not duplicated inside the JSON payload (`IC-05`). Collection settings and analysis settings are modeled separately (`IC-09`).
+Configuration is versioned on the `PROJECT_CONFIG` database row (`id`, `version`), not duplicated inside the JSON payload. Collection settings and analysis settings are modeled separately.
 
 ```json
 {
@@ -82,7 +82,7 @@ Produced by acquisition (M3) and consumed by processing (M4). Raw snapshots (HTM
 
 ## 3. Processed Record (`PROCESSED_RECORD`)
 
-Produced by processing (M4) and consumed by analytics (M5). Every processed record retains `raw_record_id` linking back to its originating `ExtractedRecord` (`IC-13`).
+Produced by processing (M4) and consumed by analytics (M5). Every processed record retains `raw_record_id` linking back to its originating `ExtractedRecord`.
 
 ```json
 {
@@ -106,7 +106,7 @@ Produced by processing (M4) and consumed by analytics (M5). Every processed reco
 
 ## 4. Analysis Result (`ANALYSIS_RESULT`)
 
-Produced by analytics (M5) and consumed by reporting (M6 + M2). Carries `config_id`, `config_version`, and record-level evidence links (`IC-14`).
+Produced by analytics (M5) and consumed by reporting (M6 + M2). Carries `config_id`, `config_version`, and record-level evidence links.
 
 ```json
 {
@@ -139,15 +139,15 @@ Keep `project_id`, `execution_id`, `config_id`, `config_version`, `source_id`, `
 
 | Contract | ERD entity | Alignment notes |
 |---|---|---|
-| Project configuration | `PROJECT_CONFIG.settings` | Version lives only on `PROJECT_CONFIG.version` (`IC-05` resolved); `collection` and `analysis` separated (`IC-09` resolved) |
-| Extracted record | `DATA_RECORD` (linked to `COLLECTION`) | Carries `record_id` (`DATA_RECORD.id`), `collection_id`, `execution_id`, `source_id`, and `raw_storage_key` (`IC-13` resolved) |
-| Processed record | `PROCESSED_RECORD` | First-class entity linked to `DATA_RECORD` via `raw_record_id` (`IC-13` resolved) |
-| Analysis result | `ANALYSIS_RESULT` | Carries `execution_id`, `config_id`, `config_version`, and `evidence[]` (`IC-14` resolved) |
+| Project configuration | `PROJECT_CONFIG.settings` | Version lives on `PROJECT_CONFIG.version`; `collection` and `analysis` settings are separated |
+| Extracted record | `DATA_RECORD` (linked to `COLLECTION`) | Carries `record_id` (`DATA_RECORD.id`), `collection_id`, `execution_id`, `source_id`, and `raw_storage_key` |
+| Processed record | `PROCESSED_RECORD` | First-class entity linked to `DATA_RECORD` via `raw_record_id` |
+| Analysis result | `ANALYSIS_RESULT` | Carries `execution_id`, `config_id`, `config_version`, and `evidence[]` |
 
-## 7. Next Details to Finalize Before Coding
+## 7. Next Details to Finalize in `contracts/`
 
-- Exact Pydantic field validators and per-source extraction schemas once the demonstration market/sources (`DQ-09`) are chosen.
-- Exact schemas for `indicators[]`, `findings[]`, and `limitations[]` per MVP analytical module (`DQ-08`).
+- Exact Pydantic field validators and per-source extraction schemas once the demonstration market/sources are chosen.
+- Exact schemas for `indicators[]`, `findings[]`, and `limitations[]` per MVP analytical module.
 - REST API endpoints in FastAPI (auto-documented via OpenAPI for `frontend/`).
 
 ## 8. Contract and Dependency Change Management
