@@ -17,3 +17,27 @@ You generate downloadable **PDF reports** (**`Jinja2` + `WeasyPrint`**) and **CS
 - **Edit ONLY inside:** `data-engine/reporting/`, `frontend/src/features/analytics-ui/`, and `tests-e2e/`.
 - Do **not** touch `acquisition/`, `processing/`, `analytics/`, `backend/`, or M2's folders in `frontend/`.
 - Always work on an `m6/...` branch and open a PR to `main`.
+
+## How to Run
+
+From `data-engine/`:
+
+```powershell
+python -m pip install -r reporting/requirements.txt
+python -m reporting reporting/tests/fixtures/analysis_results.json --out ../reports_output
+python -m pytest reporting/tests
+```
+
+| File | Role |
+|---|---|
+| `generator.py` | `generate_report(results, metadata, format)`, the only function M1 needs to call |
+| `view.py` | Arranges results into sections, numbers the sources, finds the lowest prices |
+| `charts.py` | Price chart (SVG) |
+| `models.py` | **Provisional** input models, to be replaced by `contracts/` |
+| `templates/report.html.j2` | Report layout |
+
+The layout and the contract proposal for M5 are in [REPORT-SPEC.md](REPORT-SPEC.md). The fixture is **fictional**.
+
+### PDF on Windows
+
+WeasyPrint needs the Pango library, which `pip` does not install. CSV, Excel and HTML work without it. For the PDF, follow [WeasyPrint's Windows instructions](https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#windows) or run the command in a Linux container.

@@ -9,3 +9,5 @@ Coordinate the **5 incremental integration checkpoints** across M1–M6 ([Integr
 ## Rules
 - Individual module unit tests stay inside each member's own `tests/` folder (`backend/tests/`, `data-engine/*/tests/`, `frontend/tests/`).
 - Only full cross-layer integration scenarios live here.
+
+The scenarios and their current state are in [SCENARIOS.md](SCENARIOS.md).

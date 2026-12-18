@@ -1,0 +1,749 @@
+{
+  "metadata": {
+    "project_name": "Veille smartphones (démo)",
+    "execution_status": "Completed",
+    "is_demo": true
+  },
+  "results": [
+    {
+      "result_id": "uuid-res-001",
+      "project_id": "uuid-proj-demo",
+      "execution_id": "uuid-run-demo",
+      "config_id": "uuid-cfg-demo",
+      "config_version": 1,
+      "analysis_type": "price_monitoring",
+      "method_version": "0.1.0-demo",
+      "generated_at": "2026-12-14T23:00:00Z",
+      "indicators": [
+        {
+          "key": "price",
+          "label": "Prix",
+          "value": 8990,
+          "unit": "MAD",
+          "competitor": "SoukPhone",
+          "product": "Galaxy S26 128 Go",
+          "note": null,
+          "evidence_ids": [
+            "uuid-proc-001"
+          ]
+        },
+        {
+          "key": "price",
+          "label": "Prix",
+          "value": 13600,
+          "unit": "MAD",
+          "competitor": "SoukPhone",
+          "product": "iPhone 17 256 Go",
+          "note": null,
+          "evidence_ids": [
+            "uuid-proc-002"
+          ]
+        },
+        {
+          "key": "price",
+          "label": "Prix",
+          "value": null,
+          "unit": "MAD",
+          "competitor": "SoukPhone",
+          "product": "Redmi Note 15 Pro 256 Go",
+          "note": "Prix sur demande",
+          "evidence_ids": [
+            "uuid-proc-003"
+          ]
+        },
+        {
+          "key": "price",
+          "label": "Prix",
+          "value": 8799,
+          "unit": "MAD",
+          "competitor": "AtlasMobile",
+          "product": "Galaxy S26 128 Go",
+          "note": null,
+          "evidence_ids": [
+            "uuid-proc-004"
+          ]
+        },
+        {
+          "key": "price",
+          "label": "Prix",
+          "value": 13290,
+          "unit": "MAD",
+          "competitor": "AtlasMobile",
+          "product": "iPhone 17 256 Go",
+          "note": null,
+          "evidence_ids": [
+            "uuid-proc-005"
+          ]
+        },
+        {
+          "key": "price",
+          "label": "Prix",
+          "value": 3199,
+          "unit": "MAD",
+          "competitor": "AtlasMobile",
+          "product": "Redmi Note 15 Pro 256 Go",
+          "note": null,
+          "evidence_ids": [
+            "uuid-proc-006"
+          ]
+        },
+        {
+          "key": "price",
+          "label": "Prix",
+          "value": 6490,
+          "unit": "MAD",
+          "competitor": "AtlasMobile",
+          "product": "OnePlus 14R 256 Go",
+          "note": null,
+          "evidence_ids": [
+            "uuid-proc-007"
+          ]
+        },
+        {
+          "key": "price",
+          "label": "Prix",
+          "value": 8999,
+          "unit": "MAD",
+          "competitor": "NovaTel",
+          "product": "Galaxy S26 128 Go",
+          "note": null,
+          "evidence_ids": [
+            "uuid-proc-008"
+          ]
+        },
+        {
+          "key": "price",
+          "label": "Prix",
+          "value": 13490,
+          "unit": "MAD",
+          "competitor": "NovaTel",
+          "product": "iPhone 17 256 Go",
+          "note": null,
+          "evidence_ids": [
+            "uuid-proc-009"
+          ]
+        },
+        {
+          "key": "price",
+          "label": "Prix",
+          "value": 3299,
+          "unit": "MAD",
+          "competitor": "NovaTel",
+          "product": "Redmi Note 15 Pro 256 Go",
+          "note": null,
+          "evidence_ids": [
+            "uuid-proc-010"
+          ]
+        },
+        {
+          "key": "price",
+          "label": "Prix",
+          "value": 5790,
+          "unit": "MAD",
+          "competitor": "NovaTel",
+          "product": "Pixel 10a 128 Go",
+          "note": null,
+          "evidence_ids": [
+            "uuid-proc-011"
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "title": "AtlasMobile est le moins cher sur les trois modèles comparables",
+          "description": "Galaxy S26, iPhone 17 et Redmi Note 15 Pro : chaque prix relevé chez AtlasMobile est inférieur aux autres prix affichés.",
+          "competitor": "AtlasMobile",
+          "swot": null,
+          "confidence": "medium",
+          "evidence_ids": [
+            "uuid-proc-001",
+            "uuid-proc-004",
+            "uuid-proc-008",
+            "uuid-proc-002",
+            "uuid-proc-005",
+            "uuid-proc-009",
+            "uuid-proc-003",
+            "uuid-proc-006",
+            "uuid-proc-010"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "record_id": "uuid-proc-001",
+          "raw_record_id": "uuid-raw-001",
+          "source_url": "https://soukphone.example/produits/1",
+          "source_name": "SoukPhone",
+          "collected_at": "2026-12-14T22:00:00Z"
+        },
+        {
+          "record_id": "uuid-proc-002",
+          "raw_record_id": "uuid-raw-002",
+          "source_url": "https://soukphone.example/produits/2",
+          "source_name": "SoukPhone",
+          "collected_at": "2026-12-14T22:00:00Z"
+        },
+        {
+          "record_id": "uuid-proc-003",
+          "raw_record_id": "uuid-raw-003",
+          "source_url": "https://soukphone.example/produits/3",
+          "source_name": "SoukPhone",
+          "collected_at": "2026-12-14T22:00:00Z"
+        },
+        {
+          "record_id": "uuid-proc-004",
+          "raw_record_id": "uuid-raw-004",
+          "source_url": "https://atlasmobile.example/produits/4",
+          "source_name": "AtlasMobile",
+          "collected_at": "2026-12-14T22:00:00Z"
+        },
+        {
+          "record_id": "uuid-proc-005",
+          "raw_record_id": "uuid-raw-005",
+          "source_url": "https://atlasmobile.example/produits/5",
+          "source_name": "AtlasMobile",
+          "collected_at": "2026-12-14T22:00:00Z"
+        },
+        {
+          "record_id": "uuid-proc-006",
+          "raw_record_id": "uuid-raw-006",
+          "source_url": "https://atlasmobile.example/produits/6",
+          "source_name": "AtlasMobile",
+          "collected_at": "2026-12-14T22:00:00Z"
+        },
+        {
+          "record_id": "uuid-proc-007",
+          "raw_record_id": "uuid-raw-007",
+          "source_url": "https://atlasmobile.example/produits/7",
+          "source_name": "AtlasMobile",
+          "collected_at": "2026-12-14T22:00:00Z"
+        },
+        {
+          "record_id": "uuid-proc-008",
+          "raw_record_id": "uuid-raw-008",
+          "source_url": "https://novatel.example/produits/8",
+          "source_name": "NovaTel",
+          "collected_at": "2026-12-14T22:00:00Z"
+        },
+        {
+          "record_id": "uuid-proc-009",
+          "raw_record_id": "uuid-raw-009",
+          "source_url": "https://novatel.example/produits/9",
+          "source_name": "NovaTel",
+          "collected_at": "2026-12-14T22:00:00Z"
+        },
+        {
+          "record_id": "uuid-proc-010",
+          "raw_record_id": "uuid-raw-010",
+          "source_url": "https://novatel.example/produits/10",
+          "source_name": "NovaTel",
+          "collected_at": "2026-12-14T22:00:00Z"
+        },
+        {
+          "record_id": "uuid-proc-011",
+          "raw_record_id": "uuid-raw-011",
+          "source_url": "https://novatel.example/produits/11",
+          "source_name": "NovaTel",
+          "collected_at": "2026-12-14T22:00:00Z"
+        }
+      ],
+      "limitations": [
+        {
+          "code": "missing_price",
+          "message": "Le prix du Redmi Note 15 Pro chez SoukPhone n'est pas publié (sur demande)."
+        },
+        {
+          "code": "single_run",
+          "message": "Un seul relevé : aucune évolution de prix ne peut être déduite."
+        }
+      ]
+    },
+    {
+      "result_id": "uuid-res-002",
+      "project_id": "uuid-proj-demo",
+      "execution_id": "uuid-run-demo",
+      "config_id": "uuid-cfg-demo",
+      "config_version": 1,
+      "analysis_type": "competitor_comparison",
+      "method_version": "0.1.0-demo",
+      "generated_at": "2026-12-14T23:00:00Z",
+      "indicators": [
+        {
+          "key": "offer_count",
+          "label": "Offres relevées",
+          "value": 3,
+          "unit": null,
+          "competitor": "SoukPhone",
+          "product": null,
+          "note": null,
+          "evidence_ids": [
+            "uuid-proc-001",
+            "uuid-proc-002",
+            "uuid-proc-003"
+          ]
+        },
+        {
+          "key": "in_stock_count",
+          "label": "Offres en stock",
+          "value": 2,
+          "unit": null,
+          "competitor": "SoukPhone",
+          "product": null,
+          "note": null,
+          "evidence_ids": [
+            "uuid-proc-001",
+            "uuid-proc-002",
+            "uuid-proc-003"
+          ]
+        },
+        {
+          "key": "common_basket",
+          "label": "Panier commun (S26 + iPhone 17)",
+          "value": 22590,
+          "unit": "MAD",
+          "competitor": "SoukPhone",
+          "product": null,
+          "note": null,
+          "evidence_ids": [
+            "uuid-proc-001",
+            "uuid-proc-002"
+          ]
+        },
+        {
+          "key": "offer_count",
+          "label": "Offres relevées",
+          "value": 4,
+          "unit": null,
+          "competitor": "AtlasMobile",
+          "product": null,
+          "note": null,
+          "evidence_ids": [
+            "uuid-proc-004",
+            "uuid-proc-005",
+            "uuid-proc-006",
+            "uuid-proc-007"
+          ]
+        },
+        {
+          "key": "in_stock_count",
+          "label": "Offres en stock",
+          "value": 3,
+          "unit": null,
+          "competitor": "AtlasMobile",
+          "product": null,
+          "note": null,
+          "evidence_ids": [
+            "uuid-proc-004",
+            "uuid-proc-005",
+            "uuid-proc-006",
+            "uuid-proc-007"
+          ]
+        },
+        {
+          "key": "common_basket",
+          "label": "Panier commun (S26 + iPhone 17)",
+          "value": 22089,
+          "unit": "MAD",
+          "competitor": "AtlasMobile",
+          "product": null,
+          "note": null,
+          "evidence_ids": [
+            "uuid-proc-004",
+            "uuid-proc-005"
+          ]
+        },
+        {
+          "key": "offer_count",
+          "label": "Offres relevées",
+          "value": 4,
+          "unit": null,
+          "competitor": "NovaTel",
+          "product": null,
+          "note": null,
+          "evidence_ids": [
+            "uuid-proc-008",
+            "uuid-proc-009",
+            "uuid-proc-010",
+            "uuid-proc-011"
+          ]
+        },
+        {
+          "key": "in_stock_count",
+          "label": "Offres en stock",
+          "value": 3,
+          "unit": null,
+          "competitor": "NovaTel",
+          "product": null,
+          "note": null,
+          "evidence_ids": [
+            "uuid-proc-008",
+            "uuid-proc-009",
+            "uuid-proc-010",
+            "uuid-proc-011"
+          ]
+        },
+        {
+          "key": "common_basket",
+          "label": "Panier commun (S26 + iPhone 17)",
+          "value": 22489,
+          "unit": "MAD",
+          "competitor": "NovaTel",
+          "product": null,
+          "note": null,
+          "evidence_ids": [
+            "uuid-proc-008",
+            "uuid-proc-009"
+          ]
+        },
+        {
+          "key": "availability",
+          "label": "Disponibilité",
+          "value": "En stock",
+          "unit": null,
+          "competitor": "SoukPhone",
+          "product": "Galaxy S26 128 Go",
+          "note": null,
+          "evidence_ids": [
+            "uuid-proc-001"
+          ]
+        },
+        {
+          "key": "availability",
+          "label": "Disponibilité",
+          "value": "En stock",
+          "unit": null,
+          "competitor": "SoukPhone",
+          "product": "iPhone 17 256 Go",
+          "note": null,
+          "evidence_ids": [
+            "uuid-proc-002"
+          ]
+        },
+        {
+          "key": "availability",
+          "label": "Disponibilité",
+          "value": "Sur demande",
+          "unit": null,
+          "competitor": "SoukPhone",
+          "product": "Redmi Note 15 Pro 256 Go",
+          "note": null,
+          "evidence_ids": [
+            "uuid-proc-003"
+          ]
+        },
+        {
+          "key": "availability",
+          "label": "Disponibilité",
+          "value": "En stock",
+          "unit": null,
+          "competitor": "AtlasMobile",
+          "product": "Galaxy S26 128 Go",
+          "note": null,
+          "evidence_ids": [
+            "uuid-proc-004"
+          ]
+        },
+        {
+          "key": "availability",
+          "label": "Disponibilité",
+          "value": "En stock",
+          "unit": null,
+          "competitor": "AtlasMobile",
+          "product": "iPhone 17 256 Go",
+          "note": null,
+          "evidence_ids": [
+            "uuid-proc-005"
+          ]
+        },
+        {
+          "key": "availability",
+          "label": "Disponibilité",
+          "value": "En stock",
+          "unit": null,
+          "competitor": "AtlasMobile",
+          "product": "Redmi Note 15 Pro 256 Go",
+          "note": null,
+          "evidence_ids": [
+            "uuid-proc-006"
+          ]
+        },
+        {
+          "key": "availability",
+          "label": "Disponibilité",
+          "value": "Sur commande",
+          "unit": null,
+          "competitor": "AtlasMobile",
+          "product": "OnePlus 14R 256 Go",
+          "note": null,
+          "evidence_ids": [
+            "uuid-proc-007"
+          ]
+        },
+        {
+          "key": "availability",
+          "label": "Disponibilité",
+          "value": "En stock",
+          "unit": null,
+          "competitor": "NovaTel",
+          "product": "Galaxy S26 128 Go",
+          "note": null,
+          "evidence_ids": [
+            "uuid-proc-008"
+          ]
+        },
+        {
+          "key": "availability",
+          "label": "Disponibilité",
+          "value": "En stock",
+          "unit": null,
+          "competitor": "NovaTel",
+          "product": "iPhone 17 256 Go",
+          "note": null,
+          "evidence_ids": [
+            "uuid-proc-009"
+          ]
+        },
+        {
+          "key": "availability",
+          "label": "Disponibilité",
+          "value": "Rupture",
+          "unit": null,
+          "competitor": "NovaTel",
+          "product": "Redmi Note 15 Pro 256 Go",
+          "note": null,
+          "evidence_ids": [
+            "uuid-proc-010"
+          ]
+        },
+        {
+          "key": "availability",
+          "label": "Disponibilité",
+          "value": "En stock",
+          "unit": null,
+          "competitor": "NovaTel",
+          "product": "Pixel 10a 128 Go",
+          "note": null,
+          "evidence_ids": [
+            "uuid-proc-011"
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "title": "Écart de 2,3 % sur le panier commun",
+          "description": "Galaxy S26 + iPhone 17 coûtent 22 590 MAD chez SoukPhone contre 22 089 MAD chez AtlasMobile.",
+          "competitor": "SoukPhone",
+          "swot": null,
+          "confidence": "medium",
+          "evidence_ids": [
+            "uuid-proc-001",
+            "uuid-proc-002",
+            "uuid-proc-004",
+            "uuid-proc-005"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "record_id": "uuid-proc-001",
+          "raw_record_id": "uuid-raw-001",
+          "source_url": "https://soukphone.example/produits/1",
+          "source_name": "SoukPhone",
+          "collected_at": "2026-12-14T22:00:00Z"
+        },
+        {
+          "record_id": "uuid-proc-002",
+          "raw_record_id": "uuid-raw-002",
+          "source_url": "https://soukphone.example/produits/2",
+          "source_name": "SoukPhone",
+          "collected_at": "2026-12-14T22:00:00Z"
+        },
+        {
+          "record_id": "uuid-proc-003",
+          "raw_record_id": "uuid-raw-003",
+          "source_url": "https://soukphone.example/produits/3",
+          "source_name": "SoukPhone",
+          "collected_at": "2026-12-14T22:00:00Z"
+        },
+        {
+          "record_id": "uuid-proc-004",
+          "raw_record_id": "uuid-raw-004",
+          "source_url": "https://atlasmobile.example/produits/4",
+          "source_name": "AtlasMobile",
+          "collected_at": "2026-12-14T22:00:00Z"
+        },
+        {
+          "record_id": "uuid-proc-005",
+          "raw_record_id": "uuid-raw-005",
+          "source_url": "https://atlasmobile.example/produits/5",
+          "source_name": "AtlasMobile",
+          "collected_at": "2026-12-14T22:00:00Z"
+        },
+        {
+          "record_id": "uuid-proc-006",
+          "raw_record_id": "uuid-raw-006",
+          "source_url": "https://atlasmobile.example/produits/6",
+          "source_name": "AtlasMobile",
+          "collected_at": "2026-12-14T22:00:00Z"
+        },
+        {
+          "record_id": "uuid-proc-007",
+          "raw_record_id": "uuid-raw-007",
+          "source_url": "https://atlasmobile.example/produits/7",
+          "source_name": "AtlasMobile",
+          "collected_at": "2026-12-14T22:00:00Z"
+        },
+        {
+          "record_id": "uuid-proc-008",
+          "raw_record_id": "uuid-raw-008",
+          "source_url": "https://novatel.example/produits/8",
+          "source_name": "NovaTel",
+          "collected_at": "2026-12-14T22:00:00Z"
+        },
+        {
+          "record_id": "uuid-proc-009",
+          "raw_record_id": "uuid-raw-009",
+          "source_url": "https://novatel.example/produits/9",
+          "source_name": "NovaTel",
+          "collected_at": "2026-12-14T22:00:00Z"
+        },
+        {
+          "record_id": "uuid-proc-010",
+          "raw_record_id": "uuid-raw-010",
+          "source_url": "https://novatel.example/produits/10",
+          "source_name": "NovaTel",
+          "collected_at": "2026-12-14T22:00:00Z"
+        },
+        {
+          "record_id": "uuid-proc-011",
+          "raw_record_id": "uuid-raw-011",
+          "source_url": "https://novatel.example/produits/11",
+          "source_name": "NovaTel",
+          "collected_at": "2026-12-14T22:00:00Z"
+        }
+      ],
+      "limitations": [
+        {
+          "code": "partial_catalog",
+          "message": "Seuls quelques modèles sont relevés : ce n'est pas le catalogue complet des boutiques."
+        }
+      ]
+    },
+    {
+      "result_id": "uuid-res-003",
+      "project_id": "uuid-proj-demo",
+      "execution_id": "uuid-run-demo",
+      "config_id": "uuid-cfg-demo",
+      "config_version": 1,
+      "analysis_type": "swot",
+      "method_version": "0.1.0-demo",
+      "generated_at": "2026-12-14T23:00:00Z",
+      "indicators": [],
+      "findings": [
+        {
+          "title": "Prix les plus bas",
+          "description": "Moins cher sur les trois modèles comparables.",
+          "competitor": "AtlasMobile",
+          "swot": "strength",
+          "confidence": "medium",
+          "evidence_ids": [
+            "uuid-proc-004",
+            "uuid-proc-005",
+            "uuid-proc-006"
+          ]
+        },
+        {
+          "title": "Un modèle non disponible immédiatement",
+          "description": "Le OnePlus 14R est sur commande.",
+          "competitor": "AtlasMobile",
+          "swot": "weakness",
+          "confidence": "medium",
+          "evidence_ids": [
+            "uuid-proc-007"
+          ]
+        },
+        {
+          "title": "Rupture chez un concurrent",
+          "description": "Le Redmi Note 15 Pro est en rupture chez NovaTel et en stock chez AtlasMobile.",
+          "competitor": "AtlasMobile",
+          "swot": "opportunity",
+          "confidence": "low",
+          "evidence_ids": [
+            "uuid-proc-010",
+            "uuid-proc-006"
+          ]
+        },
+        {
+          "title": "Écarts de prix faibles",
+          "description": "NovaTel n'est que 1,8 % plus cher sur le panier commun.",
+          "competitor": "AtlasMobile",
+          "swot": "threat",
+          "confidence": "low",
+          "evidence_ids": [
+            "uuid-proc-008",
+            "uuid-proc-009",
+            "uuid-proc-004",
+            "uuid-proc-005"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "record_id": "uuid-proc-004",
+          "raw_record_id": "uuid-raw-004",
+          "source_url": "https://atlasmobile.example/produits/4",
+          "source_name": "AtlasMobile",
+          "collected_at": "2026-12-14T22:00:00Z"
+        },
+        {
+          "record_id": "uuid-proc-005",
+          "raw_record_id": "uuid-raw-005",
+          "source_url": "https://atlasmobile.example/produits/5",
+          "source_name": "AtlasMobile",
+          "collected_at": "2026-12-14T22:00:00Z"
+        },
+        {
+          "record_id": "uuid-proc-006",
+          "raw_record_id": "uuid-raw-006",
+          "source_url": "https://atlasmobile.example/produits/6",
+          "source_name": "AtlasMobile",
+          "collected_at": "2026-12-14T22:00:00Z"
+        },
+        {
+          "record_id": "uuid-proc-007",
+          "raw_record_id": "uuid-raw-007",
+          "source_url": "https://atlasmobile.example/produits/7",
+          "source_name": "AtlasMobile",
+          "collected_at": "2026-12-14T22:00:00Z"
+        },
+        {
+          "record_id": "uuid-proc-008",
+          "raw_record_id": "uuid-raw-008",
+          "source_url": "https://novatel.example/produits/8",
+          "source_name": "NovaTel",
+          "collected_at": "2026-12-14T22:00:00Z"
+        },
+        {
+          "record_id": "uuid-proc-009",
+          "raw_record_id": "uuid-raw-009",
+          "source_url": "https://novatel.example/produits/9",
+          "source_name": "NovaTel",
+          "collected_at": "2026-12-14T22:00:00Z"
+        },
+        {
+          "record_id": "uuid-proc-010",
+          "raw_record_id": "uuid-raw-010",
+          "source_url": "https://novatel.example/produits/10",
+          "source_name": "NovaTel",
+          "collected_at": "2026-12-14T22:00:00Z"
+        }
+      ],
+      "limitations": [
+        {
+          "code": "swot_scope",
+          "message": "SWOT limité aux prix et à la disponibilité ; la qualité de service n'est pas mesurée."
+        }
+      ]
+    }
+  ]
+}
