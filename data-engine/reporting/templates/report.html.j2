@@ -1,0 +1,124 @@
+{% macro cite(refs) %}{% if refs %}<span class="refs">[{{ refs | join(", ") }}]</span>{% endif %}{% endmacro %}
+{% macro matrix(table, first) %}
+<table>
+  <thead><tr><th>{{ first }}</th>{% for c in table.columns %}<th>{{ c }}</th>{% endfor %}</tr></thead>
+  <tbody>
+  {% for name, row in table.rows %}
+    <tr><th scope="row">{{ name }}</th>
+    {% for cell in row %}<td{% if cell.lowest %} class="lowest"{% endif %}>{{ cell.text }}{% if cell.lowest %} <small>le plus bas</small>{% endif %} {{ cite(cell.refs) }}</td>{% endfor %}
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endmacro %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Rapport – {{ v.metadata.project_name }}</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 20mm;
+    @bottom-left { content: "Exécution {{ v.execution_id | replace('\\', '') }} · configuration v{{ v.config_version }}"; font: 8pt "DejaVu Sans", sans-serif; color: #666; }
+    @bottom-right { content: counter(page) " / " counter(pages); font: 8pt "DejaVu Sans", sans-serif; color: #666; } }
+  body { font: 10pt/1.45 "Segoe UI", "DejaVu Sans", sans-serif; color: #191919; max-width: 178mm; margin: 0 auto; }
+  h1 { font-size: 21pt; line-height: 1.2; margin: 0 0 4pt; color: #1f3a5f; }
+  h2 { font-size: 13pt; margin: 18pt 0 6pt; color: #1f3a5f; break-after: avoid; }
+  h3 { font-size: 10.5pt; margin: 10pt 0 4pt; break-after: avoid; }
+  p { margin: 0 0 6pt; }
+  .meta, .refs, small { color: #666; font-size: 8pt; font-weight: normal; }
+  .demo { background: #fff4d6; padding: 6pt 9pt; margin: 8pt 0; }
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0; font-size: 9pt; }
+  th, td { text-align: left; padding: 4pt 6pt; border-bottom: 0.5pt solid #ddd; vertical-align: top; }
+  thead th { border-bottom: 1pt solid #1f3a5f; }
+  tbody th { font-weight: normal; }
+  tr, .finding, .chart { break-inside: avoid; }
+  .lowest { font-weight: bold; }
+  .finding { margin-bottom: 8pt; }
+  .finding strong { display: block; }
+  .legend .item { margin-right: 14pt; font-size: 9pt; }
+  .swatch { display: inline-block; width: 8pt; height: 8pt; margin-right: 4pt; }
+  .swot { table-layout: fixed; }
+  .swot td { border: 0.5pt solid #ddd; padding: 7pt; }
+  .swot ul { margin: 3pt 0 0; padding-left: 12pt; }
+  .sources td { font-size: 8pt; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header>
+  <h1>{{ v.metadata.project_name }}</h1>
+  <p class="meta">Rapport de veille concurrentielle · analyses du {{ v.generated_at.strftime("%d/%m/%Y") }} · exécution {{ v.execution_id }}{% if v.metadata.execution_status %} ({{ v.metadata.execution_status }}){% endif %} · configuration v{{ v.config_version }}</p>
+  {% if v.metadata.is_demo %}<p class="demo"><strong>Données de démonstration fictives.</strong> Ce rapport ne décrit aucun marché réel.</p>{% endif %}
+</header>
+
+{% if v.findings %}
+<section>
+  <h2>Constats principaux</h2>
+  {% for f, refs in v.findings %}
+  <div class="finding"><strong>{{ f.title }}</strong>{{ f.description }} {{ cite(refs) }}
+    {% if f.confidence %}<small>Confiance : {{ {"high": "élevée", "medium": "moyenne", "low": "faible"}[f.confidence] }}</small>{% endif %}</div>
+  {% endfor %}
+</section>
+{% endif %}
+
+{% if v.prices %}
+<section>
+  <h2>Comparaison des prix{% if v.price_unit %} ({{ v.price_unit }}){% endif %}</h2>
+  {% if chart %}
+  <div class="chart">
+    <p class="legend">{% for c in v.prices.columns %}<span class="item"><span class="swatch" style="background: {{ color_of[c] }}"></span>{{ c }}</span>{% endfor %}</p>
+    {{ chart }}
+  </div>
+  {% endif %}
+  {{ matrix(v.prices, "Produit") }}
+</section>
+{% endif %}
+
+{% if v.availability %}
+<section><h2>Disponibilité</h2>{{ matrix(v.availability, "Produit") }}</section>
+{% endif %}
+
+{% if v.overview %}
+<section><h2>Vue d'ensemble des concurrents</h2>{{ matrix(v.overview, "Indicateur") }}</section>
+{% endif %}
+
+{% if v.swot %}
+<section>
+  <h2>Analyse SWOT</h2>
+  {% for competitor, groups in v.swot %}
+  <h3>{{ competitor }}</h3>
+  <table class="swot">
+    {% for pair in [("strength", "weakness"), ("opportunity", "threat")] %}
+    <tr>{% for kind in pair %}<td><strong>{{ swot_labels[kind] }}</strong>
+      {% if groups[kind] %}<ul>{% for f, refs in groups[kind] %}<li>{{ f.title }}. {{ f.description }} {{ cite(refs) }}</li>{% endfor %}</ul>{% else %}<p class="meta">Aucun constat.</p>{% endif %}
+    </td>{% endfor %}</tr>
+    {% endfor %}
+  </table>
+  {% endfor %}
+</section>
+{% endif %}
+
+{% if v.other %}
+<section>
+  <h2>Autres indicateurs</h2>
+  <table><tbody>{% for i, text, refs in v.other %}<tr><th scope="row">{{ i.label }}{% if i.product %} – {{ i.product }}{% endif %}{% if i.competitor %} ({{ i.competitor }}){% endif %}</th><td>{{ text }} {{ cite(refs) }}</td></tr>{% endfor %}</tbody></table>
+</section>
+{% endif %}
+
+<section>
+  <h2>Limites</h2>
+  {% if v.limitations %}<ul>{% for message in v.limitations %}<li>{{ message }}</li>{% endfor %}</ul>
+  {% else %}<p>Aucune limite n'a été signalée par les analyses.</p>{% endif %}
+</section>
+
+<section>
+  <h2>Sources et traçabilité</h2>
+  <p class="meta">Projet {{ v.project_id }} · configuration {{ v.config_id }} (v{{ v.config_version }}) · méthodes : {% for t, m in v.methods %}{{ t }} {{ m }}{% if not loop.last %}, {% endif %}{% endfor %}</p>
+  {% if v.sources %}
+  <table class="sources">
+    <thead><tr><th>N°</th><th>Source</th><th>Collecté le</th><th>Enregistrements (traité, brut)</th></tr></thead>
+    <tbody>{% for n, e in v.sources %}<tr><td>{{ n }}</td><td>{% if e.source_name %}{{ e.source_name }}<br>{% endif %}{% if e.source_url is web_url %}<a href="{{ e.source_url }}">{{ e.source_url }}</a>{% else %}{{ e.source_url }}{% endif %}</td><td>{{ e.collected_at.strftime("%d/%m/%Y") if e.collected_at else "Non communiqué" }}</td><td>{{ e.record_id }}<br>{{ e.raw_record_id }}</td></tr>{% endfor %}</tbody>
+  </table>
+  {% else %}<p>Aucune source n'a été fournie : les conclusions ne sont pas vérifiables.</p>{% endif %}
+</section>
+</body>
+</html>
